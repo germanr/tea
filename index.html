@@ -1,0 +1,1536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tea para ti</title>
+<meta name="description" content="The teas on the Stone Leaf Teahouse menu, and the ones we have tried.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E6E9E3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111514" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tea para ti">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tea para ti">
+<meta property="og:description" content="The teas on the Stone Leaf Teahouse menu, and the ones we have tried.">
+<meta property="og:image" content="https://germanr.github.io/tea/cover.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400..600;1,400..500&family=Klee+One:wght@400;600&family=Marcellus&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap&text=%E3%81%86%E3%81%8B%E3%81%8F%E3%81%95%E3%81%98%E3%81%9B%E3%81%B6%E3%81%BB%E3%81%BC%E3%82%89%E3%82%8A%E3%82%93%E3%83%B6%E4%B8%B9%E4%BA%95%E4%BA%BA%E4%BB%99%E5%87%8D%E5%8B%90%E5%8C%85%E5%8D%97%E5%96%AC%E5%9B%9B%E5%A4%A7%E5%AD%A3%E5%AE%87%E5%AE%89%E5%B0%8F%E5%B1%B1%E5%B3%B0%E5%B3%B6%E5%B6%BA%E5%BD%9D%E6%85%B6%E6%8A%B9%E6%96%87%E6%96%B9%E6%98%A5%E6%99%AE%E6%9C%A8%E6%9D%89%E6%9D%B1%E6%9E%97%E6%A1%82%E6%A2%85%E6%A2%A8%E6%AD%A3%E6%AF%9B%E6%AF%AB%E6%B0%B4%E6%B2%B1%E6%B2%BB%E6%B4%B1%E6%B5%B7%E6%BA%AA%E7%82%92%E7%83%8F%E7%84%A1%E7%85%8E%E7%86%9F%E7%89%A1%E7%8E%84%E7%8E%89%E7%8F%A0%E7%94%9F%E7%99%BD%E7%9F%B3%E7%A2%A7%E7%A6%B9%E7%A8%AE%E7%AB%B9%E7%B1%B3%E7%B4%85%E7%B5%9E%E7%B6%A0%E7%B7%91%E7%BE%8E%E8%82%89%E8%82%A1%E8%8A%B1%E8%8C%89%E8%8C%8E%E8%8C%B6%E8%8E%89%E8%90%B1%E8%91%89%E8%97%8D%E8%9E%BA%E8%A2%8D%E8%A7%80%E8%A8%98%E9%87%8C%E9%87%8F%E9%87%91%E9%87%9C%E9%87%9D%E9%8A%80%E9%90%B5%E9%98%BF%E9%9B%B2%E9%9C%B2%E9%9F%B3%E9%A0%82%E9%A0%AD%E9%A4%85%E9%AB%98%E9%B3%B3%E9%BE%8D">
+<style>
+:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+:root{
+  /* Layout: a stone-grey table. On it, top to bottom: the journal's count beside a botanical print,
+     a shelf with one cup per tea (full when tried), then the menu as paper pages of rows.
+     One tea opens in a side sheet with the menu text and our notes. */
+  --stone:#E6E9E3; --stone-2:#D9DED6; --slab:#F5F6F2; --ink:#17201B; --ink-2:#3C4742; --ink-3:#5A665F; --line:#C6CCC4;
+  --leaf:#2A6646; --seal:#AE3922; --ochre:#7A570A; --ehh:#5A665F;
+  --porcelain:#FDFDFB; --porcelain-shade:#D2D6CE; --well:#E9ECE5; --shadow:rgba(20,28,24,.22);
+  --paper:#EFE8D8; --scrim:rgba(14,20,17,.42); --cup-empty:1;
+  --f-display:"Marcellus","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --f-ui:"Jost","Century Gothic","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-pen:"Klee One","LXGW WenKai TC","Kaiti TC",Georgia,serif;
+  --f-han:"LXGW WenKai TC","Klee One","Kaiti TC","BiauKai","DFKai-SB","KaiTi","STKaiti",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --stone:#111514; --stone-2:#0B0F0E; --slab:#191E1D; --ink:#E8ECE6; --ink-2:#BBC4BD; --ink-3:#8F9B94; --line:#2A3230;
+    --leaf:#8BC7A2; --seal:#E46D51; --ochre:#D8B35D; --ehh:#8F9B94;
+    --porcelain:#EFF1EB; --porcelain-shade:#B1B6AD; --well:#D6D9D1; --shadow:rgba(0,0,0,.6);
+    --paper:#E4DCCB; --scrim:rgba(0,0,0,.6); --cup-empty:.6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --stone:#111514; --stone-2:#0B0F0E; --slab:#191E1D; --ink:#E8ECE6; --ink-2:#BBC4BD; --ink-3:#8F9B94; --line:#2A3230;
+  --leaf:#8BC7A2; --seal:#E46D51; --ochre:#D8B35D; --ehh:#8F9B94;
+  --porcelain:#EFF1EB; --porcelain-shade:#B1B6AD; --well:#D6D9D1; --shadow:rgba(0,0,0,.6);
+  --paper:#E4DCCB; --scrim:rgba(0,0,0,.6); --cup-empty:.6;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--stone);color:var(--ink);font:400 16px/1.5 var(--f-ui);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--stone)}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p,ul,figure,blockquote{margin:0}
+ul{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.native{font-weight:400}
+.native:lang(zh),.native:lang(ja){font-family:var(--f-han)}
+
+/* ---------- cups ---------- */
+.cup{--sz:34px;position:relative;flex:none;display:inline-block;inline-size:var(--sz);block-size:var(--sz);padding:0;border:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,var(--porcelain) 0 58%,var(--porcelain-shade) 100%);
+  box-shadow:0 1px 2px var(--shadow),0 0 0 .5px rgba(0,0,0,.2)}
+.cup::before{content:"";position:absolute;inset:13%;border-radius:50%;
+  background:radial-gradient(circle at 50% 32%,var(--well) 0 28%,var(--porcelain) 88%);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.24)}
+.cup::after{content:"";position:absolute;inset:15%;border-radius:50%;background:var(--liq,#C9A24A);
+  box-shadow:inset 0 0 0 .5px rgba(0,0,0,.28);transform:scale(0);opacity:0}
+@supports (background:color-mix(in srgb,red 50%,blue)){
+  .cup::after{background:
+    radial-gradient(circle at 34% 30%,rgba(255,255,255,.5) 0 5%,rgba(255,255,255,0) 21%),
+    radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--liq,#C9A24A) 88%,#000) 0 22%,var(--liq,#C9A24A) 60%,color-mix(in srgb,var(--liq,#C9A24A) 70%,#fff) 100%)}
+}
+.cup.is-tried::after{transform:scale(1);opacity:1}
+.cup:not(.is-tried){opacity:var(--cup-empty)}
+.cup.is-fav{box-shadow:0 1px 2px var(--shadow),0 0 0 2px var(--stone),0 0 0 3.6px var(--seal)}
+.cup.is-wish{outline:1.5px dashed var(--leaf);outline-offset:2px}
+button.cup:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+.cup-s{--sz:26px}
+.cup-xl{--sz:112px}
+@media (prefers-reduced-motion:no-preference){
+  .cup::after{transition:transform .55s cubic-bezier(.2,.8,.2,1) var(--d,0ms),opacity .18s linear var(--d,0ms)}
+  .shelf-rows:not(.is-poured) .cup{--d:calc(var(--i,0) * 9ms)}
+}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:clamp(24px,5vw,72px);align-items:end;padding-block:clamp(28px,6vw,60px) clamp(20px,4vw,36px)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.seal{display:grid;place-items:center;flex:none;inline-size:38px;block-size:38px;writing-mode:vertical-rl;background:var(--seal);color:var(--porcelain);
+  font:400 15px/1 var(--f-han);letter-spacing:.02em;text-transform:none;border-radius:5px;box-shadow:inset 0 0 0 2px var(--seal),inset 0 0 0 3px rgba(255,255,255,.55)}
+h1{font:400 clamp(40px,7vw,76px)/1.02 var(--f-display);letter-spacing:-.01em;margin-top:18px;text-wrap:balance}
+.lede{margin-top:16px;max-width:52ch;color:var(--ink-2);font-size:17px}
+.tally{margin-top:26px;display:grid;gap:12px}
+.tally-num{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font-size:15.5px;color:var(--ink-2)}
+.tally-num b{font:400 clamp(52px,7vw,76px)/.86 var(--f-display);color:var(--ink);min-inline-size:1ch}
+.tally-v{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink-2)}
+.tally-v li{display:flex;align-items:center;gap:8px}
+.tally-v b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--slab);color:var(--ink);padding:10px 17px;border-radius:999px;font-size:15px;font-weight:500;line-height:1.2}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--ink);color:var(--stone);border-color:var(--ink)}
+.btn.primary:hover{background:var(--ink-2);border-color:var(--ink-2)}
+.btn.quiet{background:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.small{padding:7px 13px;font-size:14px}
+.sync{margin-top:14px;font-size:13.5px;color:var(--ink-3);min-height:1.5em}
+
+.plate{margin:0}
+.plate-card{display:block;background:var(--paper);padding:9px;border-radius:2px;box-shadow:0 12px 30px -14px var(--shadow),0 0 0 1px rgba(0,0,0,.1)}
+.plate-card img{display:block;inline-size:100%;block-size:auto;max-width:100%;mix-blend-mode:multiply}
+.plate figcaption{margin-top:10px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+
+/* ---------- shelf ---------- */
+.shelf{padding-block:4px 26px}
+.shelf-box{background:var(--stone-2);border-radius:4px;padding:20px clamp(14px,2.4vw,28px) 16px;box-shadow:inset 0 1px 3px rgba(0,0,0,.09)}
+.shelf-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:10px}
+.shelf-head h2{font:400 22px/1.2 var(--f-display)}
+.readout{font-size:14px;color:var(--ink-2);min-height:1.5em;min-width:0;overflow-wrap:anywhere}
+.shelf-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding-block:8px;border-top:1px solid var(--line)}
+.shelf-label{appearance:none;background:none;border:0;padding:2px 0;text-align:left;font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+.shelf-label:hover{color:var(--ink)}
+.shelf-cups{display:flex;flex-wrap:wrap;gap:8px 18px;min-width:0}
+.shelf-group{display:flex;flex-wrap:wrap;gap:7px}
+.shelf-count{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.legend li{display:flex;align-items:center;gap:9px}
+.legend .cup{--sz:18px}
+
+/* ---------- toolbar ---------- */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--stone);border-block:1px solid var(--line)}
+.bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:3px}
+.chips::-webkit-scrollbar,.jump::-webkit-scrollbar{display:none}
+.chip{appearance:none;flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 13px;font-size:14px;color:var(--ink-2);display:inline-flex;gap:7px;align-items:baseline;white-space:nowrap}
+.chip b{font-weight:500;color:var(--ink-3);font-variant-numeric:tabular-nums;font-size:12.5px}
+.chip:hover{border-color:var(--ink-3)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--stone)}
+.chip[aria-pressed="true"] b{color:var(--stone);opacity:.75}
+.chip-search{display:none}
+.search{flex:1 1 220px;min-width:0;max-width:300px;margin-left:auto}
+.search input{inline-size:100%;border:1px solid var(--line);background:var(--slab);border-radius:999px;padding:7px 15px;font-size:16px}
+.search input::placeholder{color:var(--ink-3)}
+.jump{display:flex;gap:4px 18px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;min-width:0;padding:1px 3px 3px}
+.jump button{appearance:none;flex:none;background:none;border:0;padding:2px 0;font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:500;color:var(--ink-3);white-space:nowrap}
+.jump button:hover{color:var(--ink)}
+
+/* ---------- menu pages ---------- */
+main{display:grid;gap:26px;padding-block:26px 44px}
+.page{position:relative;background:var(--slab);border:1px solid var(--line);border-radius:4px;
+  padding:clamp(20px,3.4vw,38px) clamp(8px,2.6vw,34px) clamp(10px,2vw,22px);scroll-margin-top:calc(env(safe-area-inset-top,0px) + 124px)}
+.page-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:start;padding-inline:12px;margin-bottom:12px}
+.page-title{font:400 clamp(24px,3.2vw,32px)/1.15 var(--f-display);text-wrap:balance}
+.page-han{font-size:.8em;color:var(--ink-3);margin-left:.45em;white-space:nowrap}
+.page-about{grid-column:1;color:var(--ink-3);font-size:14.5px;max-width:64ch}
+.page-menu{grid-column:1;font-style:italic;color:var(--ink-2);font-size:15px;max-width:64ch}
+.page-count{grid-column:2;grid-row:1 / span 3;text-align:right;font-size:13px;color:var(--ink-3);white-space:nowrap}
+.page-count b{display:block;font:400 26px/1.1 var(--f-display);color:var(--ink)}
+.ox{display:block;margin-top:4px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+@media (min-width:1300px){
+  .page-han:lang(zh),.page-han:lang(ja){position:absolute;left:-58px;top:30px;margin:0;writing-mode:vertical-rl;font-size:34px;line-height:1;letter-spacing:.1em;color:var(--ink-3);opacity:.8}
+}
+
+.tea{border-top:1px solid var(--line)}
+.rows>.tea:first-child{border-top:0}
+.row{appearance:none;background:none;border:0;inline-size:100%;text-align:left;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding:16px 12px;border-radius:6px;color:inherit}
+.row:hover{background:var(--stone)}
+.row>.cup{margin-top:-5px}
+.row-main{display:grid;gap:3px;min-width:0}
+.row-name{font-size:18px;font-weight:500;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.row-name .native{margin-left:.55em;color:var(--ink-3);white-space:nowrap}
+.row-sub{font-style:italic;color:var(--ink-2);font-size:15px}
+.row-meta{font-size:13px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center}
+.row-desc{color:var(--ink-2);font-size:15.5px;max-width:68ch}
+.row-note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;margin-top:6px;font:400 15.5px/1.6 var(--f-pen);color:var(--ink);max-width:66ch;white-space:pre-wrap;overflow-wrap:anywhere}
+.row-note svg{margin-top:.42em;color:var(--leaf)}
+.row-side{display:grid;justify-items:end;gap:6px;text-align:right;white-space:nowrap;padding-top:4px}
+.price{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.price small{font-size:12px}
+.tea-head{display:grid;gap:3px;padding:16px 12px 4px 62px}
+.tea-head .price{margin-top:2px}
+.variants{display:grid;padding-bottom:8px}
+.row-v{padding-block:9px}
+.row-v .row-side{padding-top:1px}
+.v-name{font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.verdict{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.verdict.v4{color:var(--seal)}.verdict.v3{color:var(--leaf)}.verdict.v2{color:var(--ochre)}.verdict.v1{color:var(--ehh)}
+.verdict.none{color:var(--ink-3);font-weight:400}
+.verdict.wish{color:var(--leaf)}
+.is-loading .verdict.none{visibility:hidden}
+.leaves{display:block;flex:none}
+.leaves .on{fill:currentColor}
+.leaves .off{fill:none;stroke:currentColor;stroke-opacity:.42;stroke-width:1}
+.tag{display:inline-block;font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--ink-2);white-space:nowrap}
+.tag.out{color:var(--seal);border-color:var(--seal)}
+.empty{padding:40px 12px;text-align:center;color:var(--ink-3)}
+.empty .btn{margin-top:14px}
+.footnote{padding:12px 12px 6px;font-size:13.5px;font-style:italic;color:var(--ink-3)}
+
+footer{padding-block:6px 56px;font-size:13.5px;color:var(--ink-3);display:grid;gap:8px;max-width:1120px}
+footer p{max-width:78ch}
+
+/* ---------- sheet ---------- */
+dialog{color:var(--ink)}
+.sheet{position:fixed;inset:0 0 0 auto;margin:0;border:0;padding:0;inline-size:min(580px,100%);max-width:100%;block-size:100%;max-height:100%;background:var(--slab);box-shadow:-24px 0 60px -24px var(--shadow)}
+.sheet::backdrop{background:var(--scrim)}
+.sheet-scroll{block-size:100%;overflow-y:auto;overscroll-behavior:contain;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 44px) max(clamp(20px,5vw,34px),env(safe-area-inset-left,0px))}
+.sheet-scroll:focus{outline:none}
+@keyframes sheet-in{from{transform:translateX(28px);opacity:0}}
+@keyframes fade-in{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .sheet[open]{animation:sheet-in .28s cubic-bezier(.2,.8,.2,1)}
+  .sheet[open]::backdrop{animation:fade-in .28s}
+}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.x{appearance:none;flex:none;border:1px solid var(--line);background:transparent;border-radius:50%;inline-size:40px;block-size:40px;font-size:22px;line-height:1;display:grid;place-items:center;color:var(--ink-2)}
+.x:hover{border-color:var(--ink-3);color:var(--ink)}
+.sheet-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:16px}
+.sheet-title{font:400 clamp(28px,5vw,38px)/1.1 var(--f-display);text-wrap:balance;overflow-wrap:anywhere}
+.sheet-qual{margin-top:6px;font-size:17px;font-weight:500;color:var(--ink-2)}
+.sheet-han{margin-top:8px;font-size:26px;line-height:1.25;color:var(--ink-2)}
+.sheet-origin{margin-top:8px;font-size:14px;color:var(--ink-3)}
+.sheet-why{margin-top:14px;font-size:14px;color:var(--ink-3)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags:empty{display:none}
+.block{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.block>h3{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin-bottom:10px}
+.quote{font-size:17px;line-height:1.55;color:var(--ink)}
+.quote+.row-sub{margin-top:6px}
+.sheet-price{margin-top:12px;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.menu-note{margin-top:6px;font-size:14px;color:var(--ink-3)}
+.sibs{display:grid;gap:2px;margin-inline:-6px}
+.sib{appearance:none;background:none;border:0;inline-size:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 6px;border-radius:6px;text-align:left;font-size:15.5px}
+.sib:hover,.sib[aria-current="true"]{background:var(--stone)}
+.sib .cup{--sz:24px}
+
+.journal{background:var(--stone);border:1px solid var(--line);border-radius:6px;padding:18px}
+.switch{display:flex;align-items:center;gap:12px;font-weight:500;cursor:pointer}
+.switch input{position:absolute;opacity:0;inline-size:1px;block-size:1px}
+.switch-ui{inline-size:44px;block-size:26px;border-radius:999px;background:var(--ink-3);position:relative;flex:none}
+.switch-ui::after{content:"";position:absolute;inset:3px auto 3px 3px;inline-size:20px;border-radius:50%;background:var(--porcelain);box-shadow:0 1px 2px var(--shadow)}
+.switch input:checked+.switch-ui{background:var(--leaf)}
+.switch input:checked+.switch-ui::after{transform:translateX(18px)}
+.switch input:focus-visible+.switch-ui{outline:2px solid var(--leaf);outline-offset:2px}
+.switch input:disabled+.switch-ui{opacity:.5}
+@media (prefers-reduced-motion:no-preference){.switch-ui::after{transition:transform .18s}}
+.fl{display:block;font-size:13px;color:var(--ink-3);margin:16px 0 6px}
+.vset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vbtn{appearance:none;border:1px solid var(--line);background:var(--slab);border-radius:6px;padding:11px 4px 9px;display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.vbtn.v1{--vc:var(--ehh)}.vbtn.v2{--vc:var(--ochre)}.vbtn.v3{--vc:var(--leaf)}.vbtn.v4{--vc:var(--seal)}
+.vbtn .leaves{color:var(--vc)}
+.vbtn:hover{border-color:var(--vc)}
+.vbtn[aria-pressed="true"]{border-color:var(--vc);box-shadow:inset 0 0 0 1px var(--vc);color:var(--ink)}
+.vbtn:disabled{opacity:.6;cursor:default}
+.journal textarea{display:block;inline-size:100%;min-height:120px;resize:vertical;border:1px solid var(--line);background:var(--slab);border-radius:6px;padding:12px 14px;font:400 16px/1.6 var(--f-pen)}
+.journal textarea::placeholder{color:var(--ink-3);font-family:var(--f-ui)}
+.aka{margin-top:8px;font-size:13.5px;color:var(--ink-3)}
+.aka:empty{display:none}
+.jrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-top:14px}
+.check{display:flex;align-items:center;gap:9px;font-size:15px;cursor:pointer}
+.check input{inline-size:18px;block-size:18px;accent-color:var(--leaf);margin:0}
+.link{appearance:none;background:none;border:0;padding:2px 0;font-size:14px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--ink)}
+.link:disabled{opacity:.5;cursor:default}
+.saved{margin-top:10px;font-size:13.5px;color:var(--ink-3);min-height:1.5em}
+.saved.bad{color:var(--seal)}
+.about-text{color:var(--ink-2);font-size:15.5px}
+.plants{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.plants:empty{display:none}
+.plant{appearance:none;border:0;background:none;padding:0;text-align:left;inline-size:104px;display:grid;gap:7px;align-content:start;color:inherit}
+.plant .plate-card{padding:5px;aspect-ratio:3 / 4;display:grid;place-items:center}
+.plant .plate-card img{inline-size:auto;max-inline-size:100%;max-block-size:100%}
+.plant-cap{font-size:12.5px;line-height:1.35;color:var(--ink-3)}
+.plant-cap i{display:block}
+.plant.is-big{inline-size:100%}
+.plant.is-big .plate-card{padding:9px;aspect-ratio:auto}
+.plant.is-big .plate-card img{inline-size:100%;max-block-size:none}
+
+/* ---------- unlock dialog ---------- */
+.modal{border:1px solid var(--line);border-radius:6px;padding:0;background:var(--slab);inline-size:min(440px,calc(100% - 32px));max-height:calc(100% - 32px)}
+.modal::backdrop{background:var(--scrim)}
+.modal-in{display:grid;gap:6px;padding:24px}
+.modal-in h2{font:400 26px/1.15 var(--f-display)}
+.hint{font-size:14.5px;color:var(--ink-3);margin-bottom:6px}
+.modal-in label{font-size:13px;color:var(--ink-3);margin-top:8px}
+.modal-in input{inline-size:100%;border:1px solid var(--line);background:var(--stone);border-radius:6px;padding:10px 12px;font-size:16px}
+.err{font-size:14px;color:var(--seal);min-height:1.4em}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+#j-unlock{margin-top:10px}
+
+/* ---------- narrow screens ---------- */
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);align-items:start}
+  .hero-plate{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center}
+  .hero-plate figcaption{margin:0}
+  .hero-plate .plate-card{padding:5px}
+  .shelf-row{grid-template-columns:minmax(0,1fr) auto}
+  .shelf-cups{grid-column:1 / -1;grid-row:2;gap:7px}
+  .shelf-group{display:contents}
+  .cup-s{--sz:27px}
+  .search{flex-basis:100%;max-width:none;margin-left:0;display:none}
+  .bar.is-searching .search{display:block}
+  .chip-search{display:inline-flex;order:-1}
+  .bar-in{padding-block:7px;gap:6px 16px}
+  .page{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 96px)}
+  .page-head{grid-template-columns:minmax(0,1fr)}
+  .page-count{grid-column:1;grid-row:auto;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;white-space:normal}
+  .page-count b{display:inline;font-size:20px}
+  .ox{display:inline;margin:0}
+  .row{grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding-inline:8px}
+  .row>.cup{--sz:30px;margin-top:-3px}
+  .row-side{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px 14px;text-align:left;white-space:normal;padding-top:6px}
+  .tea-head{padding-left:50px;padding-right:8px}
+  .page-head{padding-inline:8px}
+  .cup-xl{--sz:84px}
+}
+@media (max-width:420px){
+  .vset{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="hero-text">
+    <p class="eyebrow"><span class="seal native" lang="zh-Hant" aria-hidden="true">茶記</span><span>Stone Leaf Teahouse · Middlebury, Vermont</span></p>
+    <h1>Tea <span lang="es">para ti</span></h1>
+    <p class="lede">We keep track here of the teas we have tried at Stone Leaf and whether we liked them.</p>
+    <div class="tally">
+      <p class="tally-num"><b id="n-tried">113</b><span id="n-label">teas on the menu</span></p>
+      <ul class="tally-v" id="tally-v" aria-label="How we rated them"></ul>
+    </div>
+    <div class="hero-actions">
+      <button class="btn primary" type="button" id="btn-surprise">Surprise us</button>
+      <button class="btn" type="button" id="btn-unlock" data-unlock hidden>Unlock the notes</button>
+    </div>
+    <p class="sync" id="sync" role="status">Loading our notes…</p>
+  </div>
+  <figure class="plate hero-plate">
+    <span class="plate-card"><img src="plates/camellia.jpg" alt="Botanical plate of the tea plant: a flowering branch with leaves, buds, flowers and seed capsules."></span>
+    <figcaption><i>Camellia sinensis</i>, the tea plant. Every green, white, oolong, black and puer tea on this menu comes from it.</figcaption>
+  </figure>
+</header>
+
+<section class="shelf wrap" aria-labelledby="shelf-h">
+  <div class="shelf-box">
+    <div class="shelf-head">
+      <h2 id="shelf-h">The shelf</h2>
+      <p class="readout" id="readout">One cup for each tea. Select a cup to open it.</p>
+    </div>
+    <div class="shelf-rows" id="shelf"></div>
+    <ul class="legend" aria-label="What the cups show">
+      <li><span class="cup"></span>Not yet</li>
+      <li><span class="cup is-wish"></span>On our list</li>
+      <li><span class="cup is-tried" style="--liq:#D9A441"></span>Tried</li>
+      <li><span class="cup is-tried is-fav" style="--liq:#B9CC55"></span>Favorite</li>
+    </ul>
+  </div>
+</section>
+
+<div class="bar" id="bar">
+  <div class="wrap bar-in">
+    <div class="chips" id="chips" role="group" aria-label="Show">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All <b data-n="all"></b></button>
+      <button class="chip" type="button" data-f="tried" aria-pressed="false">Tried <b data-n="tried"></b></button>
+      <button class="chip" type="button" data-f="untried" aria-pressed="false">Not yet <b data-n="untried"></b></button>
+      <button class="chip" type="button" data-f="list" aria-pressed="false">Our list <b data-n="list"></b></button>
+      <button class="chip" type="button" data-f="fav" aria-pressed="false">Favorites <b data-n="fav"></b></button>
+      <button class="chip" type="button" data-f="cf" aria-pressed="false">Caffeine-free <b data-n="cf"></b></button>
+      <button class="chip chip-search" type="button" id="search-toggle" aria-expanded="false" aria-controls="q">Search</button>
+    </div>
+    <label class="search"><span class="sr">Search teas and notes</span><input id="q" type="search" placeholder="Search teas and notes" autocomplete="off" spellcheck="false"></label>
+    <nav class="jump" id="jump" aria-label="Jump to a part of the menu"></nav>
+  </div>
+</div>
+
+<main class="wrap is-loading" id="menu"></main>
+
+<footer class="wrap">
+  <p>Menu text and prices come from photos of the teahouse menu taken in November 2026. A few words and prices sat under glare; those are a best reading, and uncertain prices carry a question mark. The colors of the cups are illustrations, not measurements.</p>
+  <p>The short notes on each style and the pictures are ours, not the teahouse’s. Botanical plates, all in the public domain and taken from Wikimedia Commons: Köhler’s <i>Medizinal-Pflanzen</i> (1887–1898), Thomé’s <i>Flora von Deutschland</i> (1885), Blanco’s <i>Flora de Filipinas</i> (about 1880), Siebold and Zuccarini’s <i>Flora Japonica</i>, Curtis’s <i>Botanical Magazine</i> (1796), and the U.S. Department of Agriculture Pomological Watercolor Collection, National Agricultural Library (A. A. Newton, 1905).</p>
+  <p>This is a personal journal. The teahouse did not make it and is not responsible for it.</p>
+  <p id="lock-row" hidden>This device can change the notes. <button type="button" class="link" id="btn-lock">Lock this device</button></p>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-scroll" id="sheet-scroll" tabindex="-1">
+    <div class="sheet-top">
+      <p class="eyebrow" id="sheet-sec"></p>
+      <button class="x" type="button" id="sheet-x" aria-label="Close">×</button>
+    </div>
+    <div id="sheet-body"></div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="unlock" aria-labelledby="unlock-h">
+  <form class="modal-in" id="unlock-form" novalidate>
+    <h2 id="unlock-h">Unlock the notes</h2>
+    <p class="hint">Paste the key once on each phone or computer. It stays in this browser.</p>
+    <input type="text" name="username" autocomplete="username" value="Tea para ti" hidden>
+    <label for="unlock-key">Key</label>
+    <input id="unlock-key" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <p class="err" id="unlock-err" role="alert"></p>
+    <div class="modal-actions">
+      <button class="btn quiet" type="button" id="unlock-cancel">Cancel</button>
+      <button class="btn primary" type="submit" id="unlock-go">Unlock</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+"use strict";
+
+/* ====================================================================
+   The menu. Text and prices are copied from the teahouse menu.
+   s section · n name · han native script · hl its language · o origin
+   d description · p [for one, for two] · v variants · c cup color
+   t works in the 3 tea tasting · cf caffeine-free · u price hard to read
+   ==================================================================== */
+const TYPES = [
+  {id:"green", name:"Green"}, {id:"white", name:"White"}, {id:"oolong", name:"Oolong"}, {id:"black", name:"Black"},
+  {id:"puer", name:"Puer"}, {id:"blend", name:"House blends"}, {id:"herbal", name:"Herbals"}
+];
+
+const SECTIONS = [
+  {id:"green", type:"green", title:"Green Tea", han:"綠茶", ox:"Not oxidized",
+   about:"The leaf is heated soon after picking, so it does not oxidize. Chinese green teas are mostly fired in a pan, which gives a toasty, nutty edge."},
+  {id:"japan", type:"green", title:"Green Tea from Japan", han:"緑茶", hl:"ja", ox:"Not oxidized",
+   about:"Japanese green teas are steamed, not pan-fired. Steam keeps the leaf vivid green and gives the grassy, marine taste."},
+  {id:"matcha", type:"green", title:"Matcha", han:"抹茶", hl:"ja", ox:"Not oxidized",
+   about:"Shade-grown leaf, ground to a fine powder and whisked into the water. You drink the whole leaf."},
+  {id:"white", type:"white", title:"White Tea", han:"白茶", ox:"Slightly oxidized",
+   about:"Buds and young leaves, withered and dried. No rolling and no firing, so a little oxidation happens by itself."},
+  {id:"light-oolong", type:"oolong", title:"Light Oolong", han:"烏龍茶", ox:"Lightly oxidized",
+   about:"Oolong is partly oxidized, between green and black tea. Light oolongs stay near the green end: floral, with little or no roast."},
+  {id:"high-mountain", type:"oolong", title:"Taiwan High Mountain Light Oolong", han:"高山烏龍茶", ox:"Lightly oxidized",
+   about:"Taiwanese oolongs grown above about 1,000 meters. Cool air slows the leaf, and the cup comes out thicker and sweeter."},
+  {id:"dark-oolong", type:"oolong", title:"Dark Oolong", han:"烏龍茶", ox:"More oxidized, often roasted",
+   about:"More oxidation, more roast, or both. The cup moves from gold to amber, with nutty and caramel notes."},
+  {id:"cliff", type:"oolong", title:"Wu Yi Shan Cliff Tea – “Yan Cha”", ox:"More oxidized, charcoal roasted",
+   menu:"Our cliff tea is sourced from within the Wuyishan National Park",
+   about:"Oolongs from the rocky gorges of the Wuyi Mountains in Fujian, roasted over charcoal. Yan cha means rock tea."},
+  {id:"black-china", type:"black", title:"Black Tea, China & Taiwan", han:"紅茶", ox:"Fully oxidized",
+   about:"Fully oxidized leaf. The Chinese name is hong cha, red tea, after the color of the cup."},
+  {id:"black-nepal", type:"black", title:"Nepal Black Tea", han:"काली चाय", hl:"ne", ox:"Fully oxidized",
+   about:"Grown on Himalayan slopes next to Darjeeling. Ilam, named on this page, borders the Darjeeling district."},
+  {id:"black-india", type:"black", title:"India Black Tea", ox:"Fully oxidized",
+   about:"Darjeeling is picked in seasons called flushes: first in spring, second in early summer, then autumn. Assam is the malty lowland tea. Nilgiri grows in the southern hills."},
+  {id:"raw-puer", type:"puer", title:"Raw Puer (Sheng Puer Cha)", han:"生普洱茶", ox:"Sun-dried, ages over years",
+   about:"Sun-dried Yunnan leaf, often pressed into cakes, that changes slowly with age. Young raw puer is bright and brisk."},
+  {id:"dark-puer", type:"puer", title:"Dark Puer (Shu Puer Cha)", han:"熟普洱茶", ox:"Fermented",
+   about:"Yunnan leaf that is piled and fermented for weeks before it is dried. The cup is dark, earthy and smooth."},
+  {id:"blends", type:"blend", title:"House Blends", ox:"",
+   about:"Blended or prepared in the teahouse."},
+  {id:"herbal", type:"herbal", title:"Pure Herbals / Tisanes", ox:"",
+   foot:"* next to the tea name means it works in our 3 tea tasting",
+   about:"Not from the tea plant. All are caffeine-free except yerba mate."}
+];
+const EXTRA_SEC = {id:"extra", type:"extra", title:"Off the menu", ox:"",
+  about:"Teas we had that are not on the menu pages photographed in November 2026."};
+
+const MENU = [
+  /* ---- Green Tea ---- */
+  {s:"green", id:"bi-luo-chun", n:"Bi Luo Chun", han:"碧螺春茶", o:"Taiwan", c:"#C6D888", p:[7,11], u:1,
+   d:"A picture of early Spring / fresh bamboo sprouts emerging / water lilies floating in a nearby pond. Sparkling green crispness, slightly sweet in the cup, & always fresh."},
+  {s:"green", id:"yunnan-mao-feng", n:"Yunnan Mao Feng", han:"雲南毛峰茶", o:"Yunnan, China", c:"#D3DE92", p:[6.5,10.5],
+   d:"A premium quality light green tea from the remote hill country of Yunnan province. Notes of green apple, honeydew, & a long lasting subtle sweetness."},
+  {s:"green", id:"long-jing", n:"Long Jing “Dragonwell”", han:"龍井茶", o:"Zhejiang, China", c:"#D8D885",
+   d:"The famous green tea from Zhejiang Province, Long Jing is unique with its wok-fired flat pressed leaf. Holds the strength of the dragon with lightly toasted aroma.",
+   v:[{id:"long-jing-organic", n:"Organic", p:[6.5,10.5]},
+      {id:"long-jing-jing-shan", n:"Jing Shan Premium Grade", p:[10,14], c:"#D4DA8A"},
+      {id:"long-jing-white-buddha", n:"White Buddha Premium Grade", p:[12,16], c:"#D0DC90"}]},
+  {s:"green", id:"gunpowder", n:"Gunpowder High Grade Organic", han:"珠茶", o:"China", c:"#D2C66C", p:[6,10],
+   d:"Strong tightly rolled green with a fine aroma. Full of depth with citrus & smokey undertones."},
+  {s:"green", id:"emerald-green", n:"Emerald Green Organic", han:"पन्ना ग्रीन चिया", hl:"ne", o:"Nepal", c:"#E2CC64", p:[7,11],
+   d:"A worldly tea made in Nepal from tea plants originating in Taiwan and Japan. Gives a bright golden cup with fruity & vegetal notes, as well as a crisp finish characteristic of Nepal teas."},
+  {s:"green", id:"jasmine", n:"Jasmine Organic Tea", han:"茉莉花茶", o:"China", c:"#DCD486", plants:["camellia","jasmine"],
+   d:"An exceptional selection of fine leaf rolled into pearls and scented with jasmine flowers.",
+   v:[{id:"jasmine-green", n:"Organic Jasmine Green", solo:1, p:[6.5,10.5]},
+      {id:"jasmine-pearls", n:"Organic Jasmine Pearls", solo:1, p:[8,12], c:"#E2DB9A"}]},
+
+  /* ---- Green Tea from Japan ---- */
+  {s:"japan", id:"uji-sencha", n:"Uji Sencha", han:"宇治煎茶", hl:"ja", o:"Uji, Japan", c:"#B9CC55", p:[8.5,12.5],
+   d:"From the birthplace of Japanese leaf tea, our high grade sencha exhibits the classic deep green infusion in the smoothest of manners. Illuminatingly uplifting."},
+  {s:"japan", id:"umegashema-sencha", n:"Umegashema Sencha (High Mountain Sencha)", han:"梅ヶ島煎茶", hl:"ja", o:"Japan", c:"#BFD060", p:[8.5,12.5],
+   d:"Our 2012 travels carried us up a thoroughly frightening logging road to the top of Umegashema, rewarding us with teas that exude a savory green body & an image of mountain morning dew."},
+  {s:"japan", id:"kabusecha", n:"Kabusecha", han:"かぶせ茶", hl:"ja", o:"Japan", c:"#AEC64E", p:[8.5,12.5],
+   d:"After a season of sun, tea trees are covered with shade for 7 days, to give us the best of both worlds: green succulent aromatic notes, soft oak moss body, & a touch of ocean air."},
+  {s:"japan", id:"gyokuro", n:"Gyokuro Izumi", han:"玉露", hl:"ja", o:"Uji, Japan", c:"#BBD46B", p:[10,14],
+   d:"Shade grown for at least 20 days in Uji, our high grade selection is infused at low temperature to bring out a intensely luminous azure cup. Sophisticated deep oceanic sweet drops of dew...maybe too many adjectives, so it seems it is named Jade Dew for good reason.",
+   note:"The menu lists one price for this entry and two more names under it.",
+   v:[{id:"gyokuro-izumi", base:1},
+      {id:"gyokuro-karigane", n:"Org Gyokuro Karigane", solo:1},
+      {id:"gyokuro-uji", n:"Org Uji Gyokuro", solo:1}]},
+  {s:"japan", id:"genmaicha", n:"Genmaicha", han:"玄米茶", hl:"ja", o:"Japan", c:"#D4CC6A", p:[6,10],
+   d:"Quality steamed green tea with roasted rice gives us a satisfyingly toasty aroma that adds a bit of heartiness. Great for after a meal, or instead of one."},
+  {s:"japan", id:"kukicha", n:"Kukicha", han:"茎茶", hl:"ja", o:"Japan", c:"#C3D45E", p:[6,10],
+   d:"Organic Twig tea. A full bodied, yet bright iridescent green cup, with grassy aromas & a woody base (not too surprising, as tea is a tree, you know)."},
+  {s:"japan", id:"hojicha-entry", n:"Hojicha", han:"ほうじ茶", hl:"ja", o:"Japan", c:"#B5712E",
+   d:"Toasted twig tea. Golden bronze infusion with notes of toasted barley & sweet caramel. Soothing, refreshing, & great with or after a meal.",
+   v:[{id:"hojicha", base:1, p:[6,10]},
+      {id:"hojicha-organic", n:"Organic", p:[7,11]}]},
+  {s:"japan", id:"kamairicha", n:"Kamairicha", han:"釜炒り茶", hl:"ja", o:"Japan", c:"#D3D272", p:[9,13],
+   d:"This unique organic green tea is fired, rather than steamed (as sencha is)...giving a unique taste that lends to a vibrancy similar to Chinese green tea, but still distinctly Japanese."},
+
+  /* ---- Matcha ---- */
+  {s:"matcha", id:"matcha", n:"Matcha", han:"抹茶", hl:"ja", o:"Japan", c:"#86AC3C", unit:"teabowl",
+   d:"High quality Japanese powdered green tea carefully whisked in a bowl. Incredibly deep, & frothy. A few sips is all you need. Choose from three different grades. Recommended with a sweet plate for the famous “first bitter, than sweet” experience.",
+   note:"Great with a tea snack or chocolate pairing!",
+   v:[{id:"matcha-midoriko", n:"Matcha Midoriko", solo:1, p:[9], c:"#8DB040"},
+      {id:"matcha-yuuwa", n:"Yuuwa no Shiro", solo:1, p:[10], c:"#84AA3A"},
+      {id:"matcha-hekizan", n:"Matcha Hekizan", solo:1, p:[12], c:"#77A034"}]},
+
+  /* ---- White Tea ---- */
+  {s:"white", id:"silver-needles", n:"Silver Needles – Yin Zhen", han:"銀針茶", o:"Yunnan, China", c:"#EFE4B4", p:[8,12],
+   d:"Delicately harvested young tips grown in the remote regions of Yunnan Province that dance in the teapot. A light crystal sweet infusion."},
+  {s:"white", id:"sun-dried-buds-entry", n:"Sun-dried Buds", han:"白茶", o:"Yunnan, China", c:"#EEDFA6",
+   d:"A naturally occurring varietal from Yunnan (Camellia Assamica) simply dried in the sun, these unique tips yield a light sweet cup with a touch of pear & pine.",
+   v:[{id:"sun-dried-buds", base:1, p:[7,11]},
+      {id:"sweet-yao-bao", n:"Sweet Yao Bao – Purple Varietal", solo:1, p:[12,16], c:"#EAD3A8"}]},
+  {s:"white", id:"white-peony", n:"White Peony – Bai Mu Dan", han:"白牡丹茶", o:"China", c:"#E6C873",
+   d:"The least processed of teas, simply harvested and dried. Harnessing the warmth & soft glow of the sun to give a golden, yet full bodied cup.",
+   v:[{id:"bai-mu-dan-fuding", n:"Fuding Bai Mu Dan", solo:1, p:[8,12]},
+      {id:"bai-mu-dan-shou-mei", n:"Organic White – Shou Mei Grade", solo:1, p:[6.5,10.5], c:"#DDB25C"}]},
+  {s:"white", id:"himalayan-white", n:"Organic Himalayan White", o:"Nepal", c:"#E9D08A", p:[9,13],
+   d:"A unique pick from Nepal. Abundant tips and little oxidation give sweet sugarcane notes and a light but full smooth cup."},
+
+  /* ---- Light Oolong ---- */
+  {s:"light-oolong", id:"wen-shan-bao-zhong", n:"Wen Shan Bao Zhong", han:"文山包種茶", o:"Taiwan", c:"#DCD67E", p:[7.5,11.5],
+   d:"Closest to the realm of green tea, but with a flowery aromatic kick that doesn’t get bitter. Uplifting aroma of lilac and peach blossoms that dovetail into a refreshing body of sweetgrass."},
+  {s:"light-oolong", id:"four-seasons-spring", n:"Four Seasons Spring", han:"四季春茶", o:"Taiwan", c:"#E2C85E", p:[6.5,10.5],
+   d:"Si Ji Chun. A unique varietal prized for it’s simplicity and strength of Spring brightness. Produces an assertive golden infusion and a full bouquet of orchid & lily."},
+  {s:"light-oolong", id:"anxi-tie-guan-yin", n:"Anxi Tie Guan Yin", han:"安溪鐵觀音茶", o:"Fujian, China", c:"#DCCB66",
+   d:"From Fujian Province & named for the Bodhisattva of Compassion; this tea is beloved for its floral gardenia aroma, vivacious body, and notes of a freshly made dandelion necklace.",
+   v:[{id:"anxi-tgy", base:1, p:[7,11]},
+      {id:"jin-guan-yin", n:"Jin Guan Yin", solo:1, p:[8,12], c:"#DFC860"},
+      {id:"orchid-guan-yin", n:"Orchid Guan Yin", solo:1, p:[9,13], c:"#E0CE6C"}]},
+
+  /* ---- Taiwan High Mountain Light Oolong ---- */
+  {s:"high-mountain", id:"jin-xuan", n:"Jin Xuan (Zin Hsuan – “Golden Daylily”)", han:"金萱茶", o:"Taiwan", c:"#E3D074",
+   d:"A lightly oxidized oolong cultivar famed for creamy aroma and body. Often called milk oolong, this tea has become increasingly popular. A vibrantly sweet cup that swirls on the tongue with a smooth buttery texture and vibrant aroma. No milk products added for ours!",
+   v:[{id:"jin-xuan-mei-shan", n:"Mei Shan Zin Hsuan", solo:1, p:[8,12]},
+      {id:"jin-xuan-ali-shan", n:"Ali Shan Zin Hsuan", solo:1, p:[9,13], c:"#E1CC6A"}]},
+  {s:"high-mountain", id:"teacher-gao", n:"Teacher Gao", han:"大禹嶺茶", o:"Taiwan", c:"#E0C45E", p:[9,13],
+   d:"We first met the retired school teachers, the Gao family, on our 2014 travels to Taiwan, & we’ve purchased their tea every year since! A light roasting brings out a bouquet of sweetgrass, starfruit, & muskmelon."},
+  {s:"high-mountain", id:"ali-shan", n:"Ali shan", han:"阿里山茶", o:"Taiwan", c:"#E1C862", p:[9,13],
+   d:"One of the most famous of high mountain oolongs, our selection is lightly roasted, expressing tones of papaya melon rind, and a sweet coconut aroma that pulls through to the finish."},
+  {s:"high-mountain", id:"shan-lin-xi", n:"Shan Lin Xi", han:"杉林溪茶", o:"Taiwan", c:"#DFCB68", p:[9,13],
+   d:"A top of the mountain harvest, this richly complex high mountain tea is noted for mango and peach blossom aromas and all around succulent lusciousness."},
+  {s:"high-mountain", id:"li-shan", n:"Li shan", han:"梨山茶", o:"Central Taiwan", c:"#D9D47A", p:[12,16],
+   d:"Pear Mountain is one the highest and most remote mountains of central Taiwan. An elegant selection topped with Iris and honeysuckle aromas that give way to a brilliantly crisp-mint azure cup."},
+
+  /* ---- Dark Oolong ---- */
+  {s:"dark-oolong", id:"house-roasted", n:"House Roasted Oolong", o:"Roasted in the teahouse", c:"#D9A441",
+   d:"Roasted over a month at Stone Leaf Teahouse in our bamboo tea roaster. Choose the level of roasting! The more the roasting, the more sweetness, nuttiness, and deeper amber the infusion.",
+   v:[{id:"house-roasted-light", n:"Light Roast", p:[8,12]},
+      {id:"house-roasted-dark", n:"Dark Roast", p:[9,13], c:"#B8742A"}]},
+  {s:"dark-oolong", id:"qian-tan", n:"Organic Qian Tan Oolong", o:"China", c:"#D29A3C", p:[6.5,10.5],
+   d:"This Certified Organic oolong was made specially for us, with delicately twisted leaf giving a sweet woodsey aroma, notes of chaga & birchbark in a golden amber toned cup."},
+  {s:"dark-oolong", id:"tung-ting", n:"Tung Ting", han:"凍頂茶", o:"Taiwan", c:"#D7A545", p:[6.5,10.5],
+   d:"From the famous “Frozen Summit”. A smooth golden body opens up with slightly roasted vanilla bean aroma and finishes with a crisp brown sugar sweetness."},
+  {s:"dark-oolong", id:"roasted-tgy", n:"Roasted Tie Guan Yin", han:"鐵觀音茶", o:"China / Taiwan", c:"#D4A040",
+   d:"Traditional style of “Iron Goddess of Compassion”. Medium roasted for a sweet golden infusion, espresso aroma, and a touch of sweet malt.",
+   v:[{id:"tgy-yun-xiang", n:"Light Roast - Yun Xiang", p:[6.5,10.5]},
+      {id:"tgy-nong-xiang", n:"Medium Roast - Nong Xiang Kao", p:[7,11], c:"#BF7E2E"},
+      {id:"tgy-high-mountain", n:"Taiwan High Mountain", p:[9,13], c:"#CC8F36"}]},
+  {s:"dark-oolong", id:"bai-hao", n:"Bai Hao", han:"白毫 (東方美人茶)", o:"Taiwan", c:"#C9772B", p:[9,13],
+   d:"White tipped leaf with orange blossom honey aroma. Smooth like silk, sweet, with a bright amber cup. Famously attributed to the cravings of the leafhopper just before harvest."},
+
+  /* ---- Wu Yi Shan Cliff Tea ---- */
+  {s:"cliff", id:"shui-xian-entry", n:"Shui Xian", han:"水仙茶", o:"Wu Yi Shan, China", c:"#9A4E1E",
+   d:"A specialty high grade from our travels to Wu Yi Shan. Fully roasted, with notes of rye and dark plum, rounded with a hint of molasses. A skilled roasting creates an incredibly balanced dark oolong.",
+   v:[{id:"shui-xian", base:1, p:[10,16], x:1},
+      {id:"shui-xian-gold", n:"Gold Medal", p:[16,24], out:1, c:"#8E441B"}]},
+  {s:"cliff", id:"da-hong-pao-entry", n:"Da Hong Pao", han:"大紅袍茶", o:"Wu Yi Shan, China", c:"#A3521F",
+   d:"Great Red Robe. Not named lightly, this Wu Yi Shan Protected Area tea is traditionally hand processed and charcoal roasted with such skill that its results are other-worldy.",
+   v:[{id:"da-hong-pao", n:"Gold Medal", p:[null,18], x:1, out:1}]},
+  {s:"cliff", id:"ro-gui-entry", n:"Ro Gui", han:"肉桂茶", o:"Wu Yi Shan, China", c:"#A85A22",
+   d:"This special cultivar Cliff Tea (“Yan Cha”) meaning “Cinnamon” is a traditionally roasted competition grade leaf, with notes of sweet cinnamon, plum, & cherry bark.",
+   v:[{id:"ro-gui", base:1, p:[12,18]},
+      {id:"ro-gui-gold", n:"Gold Medal", p:[16,24], x:1, c:"#9C4F1E"}]},
+
+  /* ---- Black Tea, China & Taiwan ---- */
+  {s:"black-china", id:"golden-strand-entry", n:"Golden Strand", o:"China", c:"#C96A28",
+   d:"Just the buds! Delicately harvested golden curly tips that yield a light infusion, but still full bodied. Sweet notes of grape, olive oil, and fried plantain.",
+   v:[{id:"golden-strand", base:1, p:[8,12]},
+      {id:"golden-strand-early-spring", n:"Early Spring Golden Strand", solo:1, p:[9,13], c:"#CC7230"}]},
+  {s:"black-china", id:"yi-mei-ren", n:"Yi Mei Ren", han:"彝美人茶", o:"Yunnan, China", c:"#A8431C", p:[7,11],
+   d:"“Beauty of Yi”, from the Yi Tribe in Yunnan. Delicately curled leaf tickles the nose with sweet woody aromas and strong notes of cacao."},
+  {s:"black-china", id:"wu-liang", n:"Wu Liang Hong Cha", han:"無量山紅茶", o:"Yunnan, China", c:"#B3441C", p:[7,11],
+   d:"A large leaf varietal from the remote mountains of Xishaungbanna. A medium bodied, noticeably smooth and vibrant red-amber cup with a touch of apricot sweetness."},
+  {s:"black-china", id:"yunnan-gold", n:"Yunnan Gold", han:"雲南鳳慶茶", o:"Yunnan, China", c:"#9E3A18", p:[6.5,10.5],
+   d:"A robust and rich malt aroma and dark chocolate body make this tea great for a kick in the pants."},
+  {s:"black-china", id:"wild-purple", n:"Dehong Wild Purple", han:"雲南喬木紅茶", o:"Yunnan, China", c:"#A63A22",
+   d:"Harvested from wild trees, this purple varietal has notes of citrus & dried figs; a crisp & sweet sugarcane finish that re-infuses many times over.",
+   v:[{id:"dehong-wild-purple", base:1, p:[9,13]},
+      {id:"ai-lao-shan-wild-purple", n:"Ai Lao Shan Wild Purple", solo:1, p:[8,12], c:"#A9401F"}]},
+  {s:"black-china", id:"zheng-shan-xiao-zhong", n:"Zheng Shan Xiao Zhong", han:"正山小種茶", o:"Wu Yi Shan, Fujian, China", c:"#A24A1C", p:[10,14],
+   d:"“Truly from the Mountain”. A unique black tea from the cliffs of the famous Wu Yi Shan protected area of Fujian Province. Sweet & dark with mineral notes of salted caramel. Also, coincidentally, good with caramel chocolates."},
+  {s:"black-china", id:"lapsang-souchong", n:"Lapsang Souchong Organic", o:"China", c:"#8E3B17", p:[6,10],
+   d:"The famously strong black tea smoked over pine wood to give a dark smokey cup, reminiscent of a night by the woodstove, especially if you drink it by the woodstove."},
+  {s:"black-china", id:"small-batch", n:"Specialty Small Batch Hong Cha", o:"China & Taiwan", c:"#B04A1E", p:[9,13],
+   d:"Each season we special order some unique small batch black teas (hong cha) that our tea growers make along their more famous styles. Available in limited quantities, & only produced once a year, these are truly unique black teas you cannot find anywhere else!",
+   v:[{id:"small-batch-jing-shan", n:"Jing Shan Hong Cha", solo:1},
+      {id:"small-batch-meng-song", n:"Meng Song Hong Cha", solo:1, c:"#A8431C"},
+      {id:"small-batch-long-zhu", n:"Long Zhu “Dragon Pearls”", c:"#A44A20"},
+      {id:"small-batch-taiwan", n:"Taiwan Hong Cha", solo:1, c:"#B24B1E"}]},
+
+  /* ---- Nepal Black Tea ---- */
+  {s:"black-nepal", id:"mai-autumn-gold", n:"Samyaang – Mai Autumn Gold - Organic", o:"Mai Tea Estate, Ilam, Nepal", c:"#B5521F", p:[8,12],
+   d:"A new offering at Stone Leaf from Mai Tea Estate in Ilam. Delicately rolled curly-que leaf, abundant tips, & a heavier oxidation make this a unique black tea with sweet notes of cacao & plantain."},
+  {s:"black-nepal", id:"nepal-organic", n:"Nepal Organic", o:"Nepal", c:"#BC5F24", p:[6,10],
+   d:"Himalayan high grown medium bodied infusion with notes of dark warm honey, carmelized hazelnut, & classic muscatel to round out the palate."},
+  {s:"black-nepal", id:"nepal-handrolled", n:"Nepal Handrolled Organic", o:"Nepal", c:"#B85A22", p:[8,12],
+   d:"Meticulously handrolled leaf gives a smooth texture & added complexity with notes of nutmeg & sweet orange blossom honey. Brewed for multiple steeps."},
+  {s:"black-nepal", id:"nepal-imperial", n:"Nepal Imperial Black Organic", o:"Nepal", c:"#9C3F19", p:[8,12],
+   d:"Large curled deep black leaf brews up a full bodied rich cup with sweet notes of malt and dark chocolate. Brewed for multiple steeps."},
+
+  /* ---- India Black Tea ---- */
+  {s:"black-india", id:"darjeeling-first-flush", n:"Darjeeling First Flush", han:"दार्जिलिंग", hl:"hi", o:"Darjeeling, India", c:"#D9A03A", p:[8,12],
+   d:"Early season harvest yields a strong golden cup; notable for its bright aroma with notes of pineapple and starfruit, and bright crisp finish."},
+  {s:"black-india", id:"darjeeling-second-flush", n:"Darjeeling Second Flush", han:"दार्जिलिंग", hl:"hi", o:"Darjeeling, India", c:"#C0702A", p:[8,12],
+   d:"Full bodied summer harvest with a gorgeous amber hue & aroma of fresh sweet malt. A smooth high quality harvest from the Land of the Thunderbolt."},
+  {s:"black-india", id:"organic-darjeeling", n:"Organic Darjeeling", han:"कार्बनिक दार्जिलिंग", hl:"hi", o:"Darjeeling, India", c:"#C47A2C",
+   d:"A classic darjeeling with crisp floral notes, full muscatel taste, and a touch of tannins to finish.",
+   v:[{id:"darjeeling-organic", n:"Organic", p:[6,10]},
+      {id:"darjeeling-lapsang", n:"Lapsang (smokey)", p:[7,11], c:"#B5682A"},
+      {id:"darjeeling-red-thunder", n:"Ruby/Red Thunder", p:[8,12], c:"#B5522A"}]},
+  {s:"black-india", id:"nilgiri", n:"Organic Nilgiri", han:"नीलगिरि", hl:"hi", o:"Nilgiri Mountains, South India", c:"#BF6A28", p:[6,10],
+   d:"A classic large leaf black tea with a smooth liquor and slight citrus notes. Grown in the highlands of the Nilgiri Mountains of South India."},
+  {s:"black-india", id:"assam", n:"Assam Organic", han:"असम", hl:"hi", o:"Assam, India", c:"#A2401A", p:[6,10],
+   d:"A quintessential breakfast tea. Full bodied with golden tips for a fine sweet aroma and a fruity complexity that makes this stand out from the rest. Great with or without milk."},
+  {s:"black-india", id:"earl-grey", n:"Earl Grey Organic", o:"India", c:"#B85E24", p:[6,10], plants:["camellia","bergamot"],
+   d:"A classic blend of oil of bergamot and Indian black tea give a vibrantly bright and strong citrus touch."},
+
+  /* ---- Raw Puer ---- */
+  {s:"raw-puer", id:"select-raw-entry", n:"Stone Leaf Select Raw Puer", han:"石葉生普洱茶", o:"Yunnan, China", c:"#DDB44C",
+   d:"Selected & pressed specifically for Stone Leaf, we’re proud to present our house selection. We go for a balanced raw puer, easy drinking fresh, but with great aging potential. A crisp golden hued cup gives notes of mint, tobacco, & honeydew.",
+   v:[{id:"select-raw", base:1, p:[8,12]},
+      {id:"select-raw-long-zhu", n:"Long Zhu “Dragon Pearls”", p:[9,13], c:"#DAB04A"}]},
+  {s:"raw-puer", id:"bamboo-puer", n:"Bamboo Puer", han:"竹普洱茶", o:"Yunnan, China", c:"#CF9238", p:[7,11], u:1,
+   d:"Raw tea leaf stuffed into fresh bamboo stalk & roasted over a wood fire. The result yields an amber cup with notes of pine, bamboo, & a touch of sweetness."},
+  {s:"raw-puer", id:"mao-cha", n:"Mao Cha Select", han:"毛茶", o:"Yunnan, China", c:"#DFC05A", p:[9,13], u:1,
+   d:"Our seasonal selection of loose leaf raw puer. See the impressive Da Ye “large leaf” tea of Yunnan before pressing! A great youthful puer full of vibrant energy & a touch of nuttiness."},
+  {s:"raw-puer", id:"raw-bing", n:"Raw Bing Cha Select", han:"生普洱餅茶", o:"Yunnan, China", c:"#DBB550",
+   d:"Renown for many many steepings, we’ll select (with your input if you like) from our Raw puer menu. Choose from cultivated tea bushes to Ancient, &/or wild trees that are over 100 years old!",
+   v:[{id:"bing-xiao-shu", n:"Xiao Shu - Little Tree", p:[8,12]},
+      {id:"bing-qiao-mu", n:"Qiao Mu - Natural Forest", p:[9,13], c:"#D9AF4A"},
+      {id:"bing-da-shu", n:"Da Shu - Big Tree", p:[10,14], c:"#D6A844"},
+      {id:"bing-gu-shu", n:"Gu Shu - Ancient Tree", p:[12,16], c:"#D2A03E"}]},
+
+  /* ---- Dark Puer ---- */
+  {s:"dark-puer", id:"select-dark", n:"Stone Leaf Select Dark Puer", han:"石葉熟普洱茶", o:"Yunnan, China", c:"#6E2416", p:[7,11],
+   d:"High quality leaf & years of aging in Yunnan (& Vermont) impress a unique clarity amidst the darkness. A notable red wine hue, rosewood aroma, & sweet finish characterize this high grade puer."},
+  {s:"dark-puer", id:"menghai", n:"Menghai Loose Leaf", han:"勐海茶", o:"Yunnan, China", c:"#4A1B10", p:[6.5,10.5],
+   d:"Strong & dark...the kind that gets folks to quit coffee. Well rounded & deep in earthy sweetness, with notes of cacao & clove."},
+  {s:"dark-puer", id:"mini-tuo-cha", n:"Mini Tuo Cha", han:"沱茶", o:"Yunnan, China", c:"#52200F", p:[6.5,10.5],
+   d:"A single serving dark puer pressed into a small “Tea Nest”. Core opens to reveal elements of shitake mushroom, black peppercorn, & a crisp mineral finish."},
+  {s:"dark-puer", id:"lao-cha-tou", n:"Lao Cha Tou", han:"茶頭", o:"Yunnan, China", c:"#5C2412", p:[7,10], u:1,
+   d:"“Old Tea Nuggets” are compressed tea on the bottom of the fermentation pile...essentially the dregs of puer production! Richly textured body & warm sweetness of dark maple syrup."},
+
+  /* ---- House Blends ---- */
+  {s:"blends", id:"rose-white", n:"Rose White Tea Organic", c:"#E9C08A", p:[7,11], t:1, plants:["camellia","rose"],
+   d:"Organic white tea with whole rose blossoms that add both beauty and vibrant floral aroma to a golden cup."},
+  {s:"blends", id:"marrakesh-mint", n:"Marrakesh Mint Organic", han:"مراكش النعناع", hl:"ar", c:"#CFC463", p:[6,10], plants:["camellia"],
+   d:"Classic, strong, & sweet blend. Organic Gunpowder green tea, mint, and sweetened with raw cane sugar."},
+  {s:"blends", id:"maple-mate-cacao", n:"Maple Mate Cacao", sub:"Yerba Mate con cacao y jarabe de arce", c:"#8F8236", p:[7], unit:"gourd", caf:1, plants:["mate","cacao"],
+   d:"Served in a traditional gourd or mate cup. Served with maple syrup and cacao nibs. A beautifully strong combination."},
+  {s:"blends", id:"maple-roasted-oolong", n:"Maple Roasted Oolong", c:"#B46F28", p:[9,13], t:1, sea:1, plants:["camellia"],
+   d:"Yup, as good as it sounds. Dark Taiwanese Oolong tea in-house roasted with Vermont Maple Syrup."},
+  {s:"blends", id:"breakfast-blend", n:"Organic Breakfast Blend", c:"#9E3F1A", p:[6,12], t:1, plants:["camellia"],
+   d:"Our custom house blend of black tea from China, India, & Nepal. Deep & rich. Great on it’s own or with milk/sugar on the side.",
+   note:"Add milk/sugar for .50cents."},
+  {s:"blends", id:"assam-spicy", n:"Assam Spicy Tea Organic", c:"#A8501F", p:[7,11], plants:["camellia"],
+   d:"Our house blend of Organic masala chai spices infused with strong assam black tea, and a generous helping of raw honey, for a warming strong pot of tea."},
+  {s:"blends", id:"hibiscus-orange-peel", n:"Hibiscus Orange Peel", c:"#B3122E", p:[6,10], cf:1, plants:["hibiscus"],
+   d:"Bright red tart infusion balanced with citrus & a touch of maple syrup. Beauty to behold & quite refreshing too.",
+   note:"Add Maple/Honey 6.50 / 10.50"},
+  {s:"blends", id:"ginger-honey", n:"Ginger & Honey", c:"#E3BE5A", p:[7,11], cf:1, plants:["ginger"],
+   d:"Organic ginger root with local raw honey. Simmered for an assertive bite of ginger balanced by the bees."},
+  {s:"blends", id:"rooibos-cinnamon-honey", n:"Rooibos, Cinnamon, & Honey", c:"#B4491F", p:[6.5,10.5], cf:1, plants:["cinnamon"],
+   d:"A simple soothing organic herbal remedy to warm the soul."},
+  {s:"blends", id:"masala-chai", n:"Organic Masala Chai", han:"मसाला चाय", hl:"hi", c:"#C49A6C", p:[6.5], unit:"glass", plants:["camellia","ginger","cardamom","cinnamon"],
+   d:"Our Organic house spice blend features strong notes of ginger, cardamom, and cinnamon. Traditional Indian chai with Organic Assam black tea, spices, sugar, and milk. Made to order! Served by the glass.",
+   note:"Oat milk and caffeine-free version also available for an additional .50cents. (& takes longer ;)"},
+
+  /* ---- Pure Herbals / Tisanes ---- */
+  {s:"herbal", id:"wild-cherry-leaf", n:"Japanese Wild Cherry Leaf", han:"さくらんぼ", hl:"ja", o:"Japan", c:"#DDBB74", p:[8,12], t:1,
+   d:"A unique varietal crafted into a fine tea! Light, sweet, and naturally tastes of cherry. Nothing added."},
+  {s:"herbal", id:"amacha", n:"Amacha", o:"Japan", c:"#D8B45A", p:[9,13], t:1, plants:["hydrangea"],
+   d:"“Sweet Tea”. Used in ceremonies in Japan to celebrate the Buddha’s birthday. Light & airy, it exudes an incredible natural sweetness."},
+  {s:"herbal", id:"mulberry-leaf", n:"Japanese Mulberry Leaf", o:"Japan", c:"#A9C64A", p:[8,12], t:1, plants:["mulberry"],
+   d:"Made in the same method as Sencha Green Tea, this herb is bright green with deep notes of green...did we mention it’s green?"},
+  {s:"herbal", id:"jiao-gu-lan", n:"Jiao Gu Lan", han:"絞股藍", o:"Yunnan, China", c:"#D5CB73", p:[6.5,10.5], t:1,
+   d:"“Immortality Herb”. Cynostemma pentaphyllum. Naturally sweet and earthy Chinese Herb harvested wild in Yunnan Province."},
+  {s:"herbal", id:"buckwheat", n:"Buckwheat", c:"#D8B052", t:1, plants:["buckwheat"],
+   d:"Toasted buckwheat yields a rich sweet warming cup without the caffeine.",
+   v:[{id:"buckwheat-himalayan", n:"Himalayan", p:[6,10]},
+      {id:"buckwheat-sobacha", n:"Sobacha ~ Japanese Buckwheat", solo:1, p:[6.5,10.5], c:"#D4A548"}]},
+  {s:"herbal", id:"rooibos", n:"Rooibos Organic", o:"South Africa", c:"#B8451C", p:[6,10],
+   d:"A South African herb of literary fame, oxidized like tea, without the caffeine. Full bodied, beautiful amber-red infusion, & naturally fruity."},
+  {s:"herbal", id:"chamomile", n:"Chamomile Organic", c:"#E8CF5A", p:[6,10], plants:["chamomile"],
+   d:"Beautiful yellow and white flowers infuse for a relaxing delicate treat. Sweet, soothing, and soft."},
+  {s:"herbal", id:"tulsi", n:"Vermont Tulsi Organic", o:"Vermont", c:"#CDB65A", p:[6,10],
+   d:"Also called Holy Basil, this herbal has similarities to mint, with a bit more on the earthy sweet base-notes."},
+  {s:"herbal", id:"peppermint", n:"Peppermint Organic", c:"#C9CE78", p:[6,10], plants:["peppermint"],
+   d:"Strong peppermint...enough said."},
+  {s:"herbal", id:"chrysanthemum", n:"Chrysanthemum Flowers – Ju Hua", c:"#EBDD8A", p:[7,11], t:1, plants:["chrysanthemum"],
+   d:"Chrysanthemum flowers give a bit of clarity & vision with multiple steepings of this earthy sweet herbal with citrus & mineral notes."},
+  {s:"herbal", id:"yerba-mate", n:"Yerba Mate Organic", o:"Argentina", c:"#A8A03C", unit:"gourd", caf:1, plants:["mate"],
+   d:"From Argentina, served in a natural gourd with a bombilla (filtered straw) & hot water for many steeps. A stimulating & earthy yerba con palo (with stems)",
+   note:"Contains caffeine. add Maple Syrup/Honey +.50cents",
+   v:[{id:"yerba-mate-unsmoked", n:"Unsmoked", p:[6]},
+      {id:"yerba-mate-smoked", n:"traditional (smoked)", p:[6], c:"#9C8E36"}]}
+];
+
+const PLANTS = {
+  camellia:{n:"Tea plant", l:"Camellia sinensis"},
+  jasmine:{n:"Jasmine", l:"Jasminum sambac"},
+  bergamot:{n:"Bergamot orange", l:"Citrus bergamia"},
+  rose:{n:"Rose", l:"Rosa × centifolia"},
+  mate:{n:"Yerba mate", l:"Ilex paraguariensis"},
+  cacao:{n:"Cacao", l:"Theobroma cacao"},
+  ginger:{n:"Ginger", l:"Zingiber officinale"},
+  cinnamon:{n:"Cinnamon", l:"Cinnamomum verum"},
+  cardamom:{n:"Cardamom", l:"Elettaria cardamomum"},
+  buckwheat:{n:"Buckwheat", l:"Fagopyrum esculentum"},
+  chamomile:{n:"Chamomile", l:"Matricaria chamomilla"},
+  peppermint:{n:"Peppermint", l:"Mentha × piperita"},
+  mulberry:{n:"White mulberry", l:"Morus alba"},
+  hydrangea:{n:"Hydrangea, the amacha plant", l:"Hydrangea thunbergii"},
+  hibiscus:{n:"Roselle", l:"Hibiscus sabdariffa"},
+  chrysanthemum:{n:"Chrysanthemum", l:"Chrysanthemum indicum"}
+};
+
+/* ====================================================================
+   Index
+   ==================================================================== */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VERDICT = ["", "Ehh", "Alright", "Nice", "Favorite"];
+const TEA_TYPES = ["green","white","oolong","black","puer"];
+const TYPE_LIQ = {green:"#CFD98A", white:"#EAD9A0", oolong:"#D9B55A", black:"#A8481E", puer:"#6B2A16", blend:"#C98A3A", herbal:"#D8C36A"};
+
+const secById = new Map(SECTIONS.map(s => [s.id, s]));
+const menuItems = [];
+const byId = new Map();
+for (const e of MENU) {
+  const sec = secById.get(e.s);
+  const vs = e.v || [{id:e.id, base:1}];
+  e.items = [];
+  for (const v of vs) {
+    const base = !!v.base;
+    const it = {
+      id:v.id, entry:e, sec, type:sec.type, base, solo:!!v.solo,
+      name: base ? e.n : (v.solo ? v.n : e.n + ", " + v.n),
+      label: base ? e.n : v.n,
+      title: (base || !v.solo) ? e.n : v.n,
+      qual: (!base && !v.solo) ? v.n : "",
+      under: (!base && v.solo) ? e.n : "",
+      price: v.p || e.p || null, unit: e.unit || "",
+      liq: v.c || e.c, out: !!v.out, struck: !!v.x, unsure: !!e.u,
+      cf: !!e.cf || (sec.type === "herbal" && !e.caf),
+      plants: e.plants || (TEA_TYPES.includes(sec.type) ? ["camellia"] : [])
+    };
+    e.items.push(it); menuItems.push(it); byId.set(it.id, it);
+  }
+}
+const entriesBySec = new Map(SECTIONS.map(s => [s.id, MENU.filter(e => e.s === s.id)]));
+
+/* ====================================================================
+   State
+   ==================================================================== */
+const state = {filter:"all", q:"", open:null, why:"", mode:"locked", note:"loading", loaded:false, quiet:false,
+               listSig:"", confirmClear:false};
+const J = new Map();       // journal: tea id -> record
+const X = new Map();       // off-menu teas: id -> {name,type,origin,desc}
+let extraItems = [];
+const EMPTY = Object.freeze({tried:false, v:0, notes:"", wish:false, aka:"", at:0});
+const rec = id => J.get(id) || EMPTY;
+const norm = d => ({
+  tried: !!d.tried,
+  v: d.tried ? Math.max(0, Math.min(4, Number(d.v) | 0)) : 0,
+  notes: typeof d.notes === "string" ? d.notes : "",
+  wish: !!d.wish && !d.tried,
+  aka: typeof d.aka === "string" ? d.aka : "",
+  at: Number(d.at) || 0
+});
+const isBlank = r => !r.tried && !r.wish && !(r.notes || "").trim();
+const itemById = id => byId.get(id) || extraItems.find(i => i.id === id) || null;
+const allItems = () => menuItems.concat(extraItems);
+const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function rebuildExtras() {
+  extraItems = Array.from(X.entries()).map(([id, x]) => {
+    const type = TYPE_LIQ[x.type] ? x.type : "green";
+    const e = {id, n: x.name || "Unnamed tea", d: x.desc || "", o: x.origin || "", s:"extra", extra:true};
+    const it = {id, entry:e, sec:EXTRA_SEC, type, base:true, solo:false, name:e.n, label:e.n, title:e.n, qual:"", under:"",
+                price:null, unit:"", liq:TYPE_LIQ[type], out:false, struck:false, unsure:false,
+                cf: type === "herbal", plants: TEA_TYPES.includes(type) ? ["camellia"] : [], extra:true};
+    e.items = [it];
+    return it;
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/* ====================================================================
+   Small builders
+   ==================================================================== */
+const LEAF_D = "M1.5 10.5C1 5.5 4.5 1.5 10.5 1.5 10.5 7.5 6.5 11 1.5 10.5Z";
+function leaves(v) {
+  let s = '<svg class="leaves" viewBox="0 0 51 12" width="51" height="12" aria-hidden="true">';
+  for (let i = 0; i < 4; i++) s += '<path class="' + (i < v ? "on" : "off") + '" transform="translate(' + (i * 13) + ' 0)" d="' + LEAF_D + '"/>';
+  return s + "</svg>";
+}
+const oneLeaf = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="' + LEAF_D + '"/></svg>';
+const money = n => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+
+function priceShort(it) {
+  const p = it.price; if (!p) return "";
+  const q = it.unsure ? '<span title="Hard to read in the photo">?</span>' : "";
+  if (p.length === 1) return money(p[0]) + (it.unit ? " <small>" + esc(it.unit) + "</small>" : "");
+  if (p[0] == null) return "<small>for two</small> " + money(p[1]);
+  return money(p[0]) + " / " + money(p[1]) + q;
+}
+function priceLong(it) {
+  const p = it.price; if (!p) return "";
+  if (p.length === 1) return money(p[0]) + (it.unit ? " a " + it.unit : "");
+  if (p[0] == null) return "For two " + money(p[1]) + ". The price for one is under the Out sticker.";
+  return "Tea for one " + money(p[0]) + " · for two " + money(p[1]) + (it.unsure ? ". Glare covered part of this price in the photo, so check it at the teahouse." : "");
+}
+function statusText(r) {
+  if (r.tried) return r.v ? VERDICT[r.v] : "Tried";
+  return r.wish ? "On our list" : "Not yet";
+}
+function statusHTML(r) {
+  if (r.tried) return '<span class="verdict v' + r.v + '">' + (r.v ? leaves(r.v) : "") + "<span>" + statusText(r) + "</span></span>";
+  if (r.wish) return '<span class="verdict wish"><span>On our list</span></span>';
+  return '<span class="verdict none"><span>Not yet</span></span>';
+}
+function cupClass(r) {
+  return (r.tried ? " is-tried" : "") + (r.tried && r.v === 4 ? " is-fav" : "") + (!r.tried && r.wish ? " is-wish" : "");
+}
+function cupHTML(it, r, extra) {
+  return '<span class="cup' + (extra || "") + cupClass(r) + '" style="--liq:' + it.liq + '"></span>';
+}
+function nativeHTML(text, lang, cls) {
+  if (!text) return "";
+  const l = lang || "zh-Hant";
+  return ' <span class="native ' + (cls || "") + '" lang="' + l + '"' + (l === "ar" ? ' dir="rtl"' : "") + ">" + esc(text) + "</span>";
+}
+function tagsHTML(it) {
+  const e = it.entry, out = [];
+  if (it.extra) out.push('<span class="tag">Off the menu</span>');
+  if (it.out) out.push('<span class="tag out">Out in November 2026</span>');
+  else if (it.struck) out.push('<span class="tag out">Crossed out on the menu</span>');
+  if (e.sea) out.push('<span class="tag">Seasonal</span>');
+  if (e.t) out.push('<span class="tag">Works in the 3 tea tasting</span>');
+  if (it.cf) out.push('<span class="tag">Caffeine-free</span>');
+  if (e.caf) out.push('<span class="tag">Contains caffeine</span>');
+  return out.join("");
+}
+function noteHTML(r) {
+  const n = (r.notes || "").trim();
+  return n ? '<span class="row-note">' + oneLeaf + "<span>" + esc(n) + "</span></span>" : "";
+}
+
+/* ====================================================================
+   Filters
+   ==================================================================== */
+function matches(it) {
+  const r = rec(it.id);
+  if (state.filter === "tried" && !r.tried) return false;
+  if (state.filter === "untried" && r.tried) return false;
+  if (state.filter === "list" && !(r.wish && !r.tried)) return false;
+  if (state.filter === "fav" && !(r.tried && r.v === 4)) return false;
+  if (state.filter === "cf" && !it.cf) return false;
+  if (state.q) {
+    const e = it.entry;
+    const hay = [it.name, e.n, e.han, e.o, e.d, e.sub, it.sec.title, r.notes, r.aka, statusText(r)].join(" ").toLowerCase();
+    if (!hay.includes(state.q)) return false;
+  }
+  return true;
+}
+
+/* ====================================================================
+   Render: tally, shelf, list
+   ==================================================================== */
+function renderTally() {
+  const menuTried = menuItems.filter(i => rec(i.id).tried).length;
+  const xt = extraItems.filter(i => rec(i.id).tried).length;
+  $("#n-tried").textContent = String(state.loaded ? menuTried : menuItems.length);
+  $("#n-label").textContent = state.loaded ? "of " + menuItems.length + " teas on the menu tried" + (xt ? ", plus " + xt + " off the menu" : "") : "teas on the menu";
+  const all = allItems();
+  const byV = [0, 0, 0, 0, 0];
+  let tried = 0, list = 0;
+  for (const it of all) { const r = rec(it.id); if (r.tried) { tried++; byV[r.v]++; } else if (r.wish) list++; }
+  let html = "";
+  if (state.loaded && tried) {
+    for (let v = 4; v >= 1; v--) html += '<li class="verdict v' + v + '">' + leaves(v) + "<span><b>" + byV[v] + "</b> " + VERDICT[v] + "</span></li>";
+  }
+  $("#tally-v").innerHTML = html;
+  const n = {all: all.length, tried, untried: all.length - tried, list, fav: byV[4], cf: all.filter(i => i.cf).length};
+  $$("#chips [data-n]").forEach(b => { b.textContent = (state.loaded || b.dataset.n === "all" || b.dataset.n === "cf") ? String(n[b.dataset.n]) : ""; });
+}
+
+function shelfCup(it, i) {
+  return '<button type="button" class="cup cup-s" data-open="' + esc(it.id) + '" data-cup="' + esc(it.id) + '" style="--liq:' + it.liq + ";--i:" + i + '"></button>';
+}
+function renderShelf() {
+  let html = "", i = 0;
+  for (const t of TYPES) {
+    const secs = SECTIONS.filter(s => s.type === t.id);
+    html += '<div class="shelf-row"><button type="button" class="shelf-label" data-jump="' + secs[0].id + '">' + esc(t.name) + '</button><div class="shelf-cups">';
+    for (const s of secs) {
+      html += '<span class="shelf-group">';
+      for (const e of entriesBySec.get(s.id)) for (const it of e.items) html += shelfCup(it, i++);
+      html += "</span>";
+    }
+    html += '</div><span class="shelf-count" data-count="' + t.id + '"></span></div>';
+  }
+  html += '<div class="shelf-row" id="shelf-x" hidden></div>';
+  $("#shelf").innerHTML = html;
+  renderExtraRow();
+}
+function renderExtraRow() {
+  const row = $("#shelf-x"); if (!row) return;
+  let html = "";
+  if (extraItems.length) {
+    html = '<button type="button" class="shelf-label" data-jump="extra">Off the menu</button><div class="shelf-cups"><span class="shelf-group">';
+    extraItems.forEach((it, k) => { html += shelfCup(it, menuItems.length + k); });
+    html += '</span></div><span class="shelf-count" data-count="extra"></span>';
+  }
+  row.innerHTML = html;
+  row.hidden = !extraItems.length;
+  updateShelf();
+}
+function updateShelf() {
+  const counts = {};
+  $$("#shelf [data-cup]").forEach(b => {
+    const it = itemById(b.dataset.cup); if (!it) return;
+    const r = rec(it.id);
+    b.classList.toggle("is-tried", r.tried);
+    b.classList.toggle("is-fav", r.tried && r.v === 4);
+    b.classList.toggle("is-wish", !r.tried && r.wish);
+    const label = it.name + ": " + statusText(r);
+    b.setAttribute("aria-label", label); b.title = label;
+    const k = it.extra ? "extra" : it.type;
+    counts[k] = counts[k] || [0, 0]; counts[k][1]++; if (r.tried) counts[k][0]++;
+  });
+  $$("#shelf [data-count]").forEach(el => {
+    const c = counts[el.dataset.count] || [0, 0];
+    el.textContent = state.loaded ? c[0] + " of " + c[1] : String(c[1]);
+  });
+}
+
+function rowHTML(it, r, variant) {
+  const e = it.entry;
+  let main;
+  if (variant) {
+    main = '<span class="v-name">' + esc(it.label) + "</span>" + (it.out || it.struck ? '<span class="row-meta">' + (it.out ? '<span class="tag out">Out in November 2026</span>' : '<span class="tag out">Crossed out on the menu</span>') + "</span>" : "") + noteHTML(r);
+  } else {
+    const meta = [];
+    if (it.qual) meta.push("<span>" + esc(it.qual) + "</span>");
+    if (e.o) meta.push("<span>" + esc(e.o) + "</span>");
+    const tags = tagsHTML(it);
+    main = '<span class="row-name">' + esc(e.n) + nativeHTML(e.han, e.hl) + "</span>" +
+      (e.sub ? '<span class="row-sub" lang="es">' + esc(e.sub) + "</span>" : "") +
+      (meta.length || tags ? '<span class="row-meta">' + meta.join("<span aria-hidden=\"true\">·</span>") + tags + "</span>" : "") +
+      (e.d ? '<span class="row-desc">' + esc(e.d) + "</span>" : "") + noteHTML(r);
+  }
+  return '<button type="button" class="row' + (variant ? " row-v" : "") + '" data-open="' + esc(it.id) + '">' + cupHTML(it, r) +
+    '<span class="row-main">' + main + '</span><span class="row-side">' + statusHTML(r) +
+    (it.price && !(variant && it.price === e.p) ? '<span class="price">' + priceShort(it) + "</span>" : "") + "</span></button>";
+}
+function entryHTML(e, vis) {
+  if (e.items.length === 1) return '<article class="tea">' + rowHTML(e.items[0], rec(e.items[0].id), false) + "</article>";
+  const first = e.items[0];
+  const meta = [];
+  if (e.o) meta.push("<span>" + esc(e.o) + "</span>");
+  const tags = (e.sea ? '<span class="tag">Seasonal</span>' : "") + (e.t ? '<span class="tag">Works in the 3 tea tasting</span>' : "") +
+    (first.cf ? '<span class="tag">Caffeine-free</span>' : "") + (e.caf ? '<span class="tag">Contains caffeine</span>' : "");
+  let html = '<article class="tea tea-multi"><div class="tea-head"><p class="row-name">' + esc(e.n) + nativeHTML(e.han, e.hl) + "</p>" +
+    (meta.length || tags ? '<p class="row-meta">' + meta.join("") + tags + "</p>" : "") +
+    '<p class="row-desc">' + esc(e.d) + "</p>" +
+    (e.p ? '<p class="price">' + priceShort(first) + " · the menu gives one price for the names below</p>" : "") +
+    "</div><div class=\"variants\">";
+  for (const it of vis) html += rowHTML(it, rec(it.id), true);
+  return html + "</div></article>";
+}
+function renderList() {
+  const sig = JSON.stringify([state.filter, state.q, state.loaded, Array.from(J.entries()), Array.from(X.entries())]);
+  if (sig === state.listSig) return;
+  state.listSig = sig;
+  const host = $("#menu");
+  const focused = document.activeElement && host.contains(document.activeElement) ? document.activeElement.dataset.open : null;
+  host.classList.toggle("is-loading", !state.loaded);
+  let html = "";
+  const secs = SECTIONS.concat(extraItems.length ? [EXTRA_SEC] : []);
+  for (const sec of secs) {
+    const entries = sec === EXTRA_SEC ? extraItems.map(i => i.entry) : entriesBySec.get(sec.id);
+    let body = "", total = 0, tried = 0;
+    for (const e of entries) {
+      for (const it of e.items) { total++; if (rec(it.id).tried) tried++; }
+      const vis = e.items.filter(matches);
+      if (vis.length) body += entryHTML(e, vis);
+    }
+    if (!body) continue;
+    html += '<section class="page" id="s-' + sec.id + '"><header class="page-head"><h2 class="page-title">' + esc(sec.title) +
+      nativeHTML(sec.han, sec.hl, "page-han") + "</h2>" +
+      (sec.menu ? '<p class="page-menu">' + esc(sec.menu) + "</p>" : "") +
+      '<p class="page-about">' + esc(sec.about) + "</p>" +
+      '<p class="page-count"><b>' + (state.loaded ? tried + " of " + total : total) + "</b><span>" + (state.loaded ? "tried" : "teas") + "</span>" +
+      (sec.ox ? '<span class="ox">' + esc(sec.ox) + "</span>" : "") + "</p></header>" +
+      '<div class="rows">' + body + "</div>" + (sec.foot ? '<p class="footnote">' + esc(sec.foot) + "</p>" : "") + "</section>";
+  }
+  if (!html) {
+    const what = state.filter === "list" ? "Nothing is on our list yet. Open a tea we have not tried and tick “On our list”."
+      : state.filter === "fav" ? "No favorites yet."
+      : state.filter === "tried" ? "Nothing is marked as tried yet. Open a tea and pick what we thought of it."
+      : "No tea matches.";
+    html = '<div class="empty"><p>' + what + '</p><button type="button" class="btn" data-reset>Show the whole menu</button></div>';
+  }
+  host.innerHTML = html;
+  if (focused) { const el = host.querySelector('[data-open="' + CSS.escape(focused) + '"]'); if (el) el.focus({preventScroll:true}); }
+}
+function refresh(quiet) {
+  renderTally(); updateShelf(); if (!quiet) renderList(); syncSheet();
+}
+
+/* ====================================================================
+   Sheet
+   ==================================================================== */
+function plantHTML(key) {
+  const p = PLANTS[key]; if (!p) return "";
+  return '<button type="button" class="plant" data-plant aria-label="Enlarge the plate of ' + esc(p.n) + '"><span class="plate-card"><img src="plates/' + key + '.jpg" loading="lazy" alt="Botanical plate of ' + esc(p.l) + '."></span>' +
+    '<span class="plant-cap">' + esc(p.n) + "<i>" + esc(p.l) + "</i></span></button>";
+}
+function buildSheet(it) {
+  const e = it.entry, sec = it.sec;
+  $("#sheet-sec").textContent = sec.title;
+  const sibs = e.items.length > 1 ? e.items : [];
+  let html = '<div class="sheet-hero"><div><h2 class="sheet-title" id="sheet-title">' + esc(it.title) + "</h2>" +
+    (it.qual ? '<p class="sheet-qual">' + esc(it.qual) + "</p>" : "") +
+    (e.han ? '<p class="sheet-han">' + nativeHTML(e.han, e.hl).trim() + "</p>" : "") +
+    '<p class="sheet-origin">' + esc([it.under ? "Listed under " + it.under : "", e.o].filter(Boolean).join(" · ")) + "</p></div>" +
+    '<span class="cup cup-xl" id="sheet-cup" style="--liq:' + it.liq + '"></span></div>' +
+    (state.why ? '<p class="sheet-why">' + esc(state.why) + "</p>" : "") +
+    '<div class="tags">' + tagsHTML(it) + "</div>";
+
+  if (e.d || it.price || e.note) {
+    html += '<section class="block"><h3>' + (it.extra ? "What the teahouse says" : "From the menu") + "</h3>" +
+      (e.d ? '<blockquote class="quote">' + esc(e.d) + "</blockquote>" : "") +
+      (e.sub ? '<p class="row-sub" lang="es">' + esc(e.sub) + "</p>" : "") +
+      (it.price ? '<p class="sheet-price">' + esc(priceLong(it)) + "</p>" : "") +
+      (e.note ? '<p class="menu-note">' + esc(e.note) + "</p>" : "") + "</section>";
+  }
+  if (sibs.length) {
+    html += '<section class="block"><h3>Under this name on the menu</h3><div class="sibs">';
+    for (const s of sibs) html += '<button type="button" class="sib" data-open="' + esc(s.id) + '" data-sib="' + esc(s.id) + '"' + (s.id === it.id ? ' aria-current="true"' : "") + '></button>';
+    html += "</div></section>";
+  }
+  html += '<section class="block journal" aria-labelledby="j-h"><h3 id="j-h">Our notes</h3>' +
+    '<label class="switch"><input type="checkbox" id="j-tried" role="switch"><span class="switch-ui"></span><span>We have tried it</span></label>' +
+    '<span class="fl" id="j-vl">What we thought</span><div class="vset" role="group" aria-labelledby="j-vl">';
+  for (let v = 1; v <= 4; v++) html += '<button type="button" class="vbtn v' + v + '" data-v="' + v + '" aria-pressed="false">' + leaves(v) + "<span>" + VERDICT[v] + "</span></button>";
+  html += '</div><label class="fl" for="j-notes">Notes</label>' +
+    '<textarea id="j-notes" maxlength="4000" placeholder="Taste, smell, who liked it, would we order it again"></textarea>' +
+    '<p class="aka" id="j-aka"></p>' +
+    '<div class="jrow"><label class="check"><input type="checkbox" id="j-wish"><span>On our list for a next visit</span></label>' +
+    '<button type="button" class="link" id="j-clear">Clear this entry</button></div>' +
+    '<p class="saved" id="j-saved" role="status"></p>' +
+    '<button type="button" class="btn small" id="j-unlock" data-unlock hidden>Unlock the notes</button></section>';
+
+  const plants = it.plants.map(plantHTML).join("");
+  html += '<section class="block"><h3>About this style</h3><p class="about-text">' + esc(sec.about) + "</p>" +
+    (plants ? '<div class="plants">' + plants + "</div>" : "") + "</section>";
+  if (it.extra) html += '<section class="block"><button type="button" class="link" id="x-remove">Remove this tea from the journal</button></section>';
+
+  $("#sheet-body").innerHTML = html;
+  $("#j-notes").value = rec(it.id).notes || "";
+  state.confirmClear = false;
+  syncSheet();
+}
+function syncSheet() {
+  const id = state.open; if (!id) return;
+  const it = itemById(id);
+  if (!it) { closeSheet(); return; }
+  const r = rec(id), off = state.mode !== "write";
+  const cup = $("#sheet-cup"); if (!cup) return;
+  cup.className = "cup cup-xl" + cupClass(r);
+  const tried = $("#j-tried"); tried.checked = r.tried; tried.disabled = off;
+  $$("#sheet .vbtn").forEach(b => { b.setAttribute("aria-pressed", String(r.tried && r.v === Number(b.dataset.v))); b.disabled = off; });
+  const ta = $("#j-notes"); ta.readOnly = off;
+  if (document.activeElement !== ta && ta.value !== (r.notes || "")) ta.value = r.notes || "";
+  const wish = $("#j-wish"); wish.checked = r.wish && !r.tried; wish.disabled = off || r.tried;
+  $("#j-aka").textContent = r.aka ? "First written down as “" + r.aka + "”." : "";
+  const clear = $("#j-clear"); clear.disabled = off || isBlank(r); clear.hidden = off;
+  if (!state.confirmClear) clear.textContent = "Clear this entry";
+  $("#j-unlock").hidden = !off;
+  if (off) { const s = $("#j-saved"); s.className = "saved"; s.textContent = state.loaded ? "Unlock this device to change the notes." : "The notes are locked on this device."; }
+  $$("#sheet [data-sib]").forEach(b => {
+    const s = itemById(b.dataset.sib); if (!s) return;
+    const sr = rec(s.id);
+    b.innerHTML = cupHTML(s, sr) + "<span>" + esc(s.label) + (s.price && s.price !== s.entry.p ? ' <span class="price">' + priceShort(s) + "</span>" : "") + "</span>" + statusHTML(sr);
+  });
+}
+function openSheet(id, why) {
+  const it = itemById(id); if (!it) return;
+  flushNotes();
+  state.open = id; state.why = why || "";
+  buildSheet(it);
+  const dlg = $("#sheet");
+  if (!dlg.open) { try { dlg.showModal(); } catch (_) { dlg.setAttribute("open", ""); } }
+  const sc = $("#sheet-scroll"); sc.scrollTop = 0;
+  try { sc.focus({preventScroll:true}); } catch (_) {}
+}
+function closeSheet() {
+  flushNotes();
+  const dlg = $("#sheet");
+  if (dlg.open) { try { dlg.close(); } catch (_) { dlg.removeAttribute("open"); } }
+  state.open = null;
+  renderList();
+}
+
+/* ====================================================================
+   Store. The notes are one JSON file in a GitHub repository.
+   A key (a GitHub token limited to that repository) unlocks them on a device.
+   ==================================================================== */
+const GH = {owner:"germanr", repo:"tea-notes", branch:"main", path:"notes.json"};
+const KEY_SLOT = "tea-para-ti.key", CACHE_SLOT = "tea-para-ti.notes";
+
+/* store:start */
+function createStore(cfg, fetchFn) {
+  const repoUrl = "https://api.github.com/repos/" + cfg.owner + "/" + cfg.repo;
+  const fileUrl = repoUrl + "/contents/" + cfg.path;
+  let token = "", sha = "", etag = "";
+  let remote = {journal:{}, extras:{}};   // what GitHub holds, as last read or written
+  const pending = new Map();              // edits not yet on GitHub: "j:<id>" or "x:<id>" -> value, null to delete
+  let saving = null, timer = null;
+  const subs = [];
+  const emit = (type, detail) => { for (const f of subs) { try { f(type, detail); } catch (_) {} } };
+  const headers = more => Object.assign({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
+                                        token ? {"Authorization": "Bearer " + token} : {}, more || {});
+  const sorted = o => { const out = {}; for (const k of Object.keys(o).sort()) out[k] = o[k]; return out; };
+  const encode = obj => {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj, null, 1) + "\n");
+    let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  };
+  const decode = b64 => {
+    const bin = atob(String(b64).replace(/\s+/g, ""));
+    const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  };
+  const merged = (base, edits) => {
+    const j = Object.assign({}, base.journal), x = Object.assign({}, base.extras);
+    for (const [k, v] of edits) {
+      const box = k[0] === "j" ? j : x, id = k.slice(2);
+      if (v === null) delete box[id]; else box[id] = v;
+    }
+    return {journal: sorted(j), extras: sorted(x)};
+  };
+
+  // Read the file. "ok" new content, "same" unchanged, "locked" no key and no access,
+  // "badkey" GitHub rejected the key, "noaccess" the key cannot open this repository, "busy" rate limit.
+  async function load(force) {
+    const res = await fetchFn(fileUrl + "?ref=" + encodeURIComponent(cfg.branch),
+                              {headers: headers(!force && etag ? {"If-None-Match": etag} : null), cache: "no-store"});
+    if (res.status === 304) return "same";
+    if (res.status === 200) {
+      const body = await res.json(), data = decode(body.content);
+      sha = body.sha; etag = res.headers.get("ETag") || "";
+      remote = {journal: data.journal || {}, extras: data.extras || {}};
+      emit("change");
+      return "ok";
+    }
+    if (res.status === 403 && res.headers.get("x-ratelimit-remaining") === "0") return "busy";
+    if (res.status === 401) return "badkey";
+    if (res.status === 403 || res.status === 404) return token ? "noaccess" : "locked";
+    return "error";
+  }
+
+  // Write every pending edit in one commit. If someone else saved first, reread, reapply, retry.
+  async function run() {
+    let tries = 0;
+    while (pending.size) {
+      if (++tries > 4) throw {code: "conflict"};
+      const batch = new Map(pending);
+      const next = merged(remote, batch);
+      emit("saving");
+      const res = await fetchFn(fileUrl, {method: "PUT", headers: headers({"Content-Type": "application/json"}), cache: "no-store",
+        body: JSON.stringify({message: cfg.message ? cfg.message(batch) : "Update notes",
+                              content: encode(Object.assign({v: 1}, next)), sha: sha || undefined, branch: cfg.branch})});
+      if (res.status === 200 || res.status === 201) {
+        const body = await res.json();
+        sha = body.content.sha; etag = ""; remote = next;
+        for (const [k, v] of batch) if (pending.get(k) === v) pending.delete(k);
+        tries = 0;
+        emit("saved");
+      } else if (res.status === 409 || res.status === 422) {
+        const r = await load(true);
+        if (r !== "ok") throw {code: r};
+      } else if (res.status === 401) {
+        throw {code: "badkey"};
+      } else if (res.status === 403 || res.status === 404) {
+        throw {code: res.headers.get("x-ratelimit-remaining") === "0" ? "busy" : "readonly"};
+      } else {
+        throw {code: "error", status: res.status};
+      }
+    }
+  }
+  function save() {
+    if (!saving) {
+      saving = run().then(() => { saving = null; }, e => { saving = null; emit("error", e && e.code ? e : {code: "offline"}); throw e; });
+    }
+    return saving;
+  }
+  function put(kind, id, value, delay) {
+    pending.set(kind + ":" + id, value);
+    emit("change");
+    clearTimeout(timer);
+    timer = setTimeout(() => { timer = null; save().catch(() => {}); }, delay || 0);
+  }
+  function flush() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    return pending.size ? save() : (saving || Promise.resolve());
+  }
+  return {
+    load, put, flush,
+    view: () => merged(remote, pending),
+    dirty: () => pending.size > 0 || !!saving,
+    setToken: t => { token = t || ""; etag = ""; },
+    hasToken: () => !!token,
+    seed: data => { remote = {journal: (data && data.journal) || {}, extras: (data && data.extras) || {}}; },
+    reset: () => { pending.clear(); remote = {journal:{}, extras:{}}; sha = ""; etag = ""; },
+    on: f => { subs.push(f); }
+  };
+}
+/* store:end */
+
+const store = createStore(Object.assign({}, GH, {message: batch => {
+  const names = [];
+  for (const k of batch.keys()) { const it = itemById(k.slice(2)), n = it ? it.name : k.slice(2); if (!names.includes(n)) names.push(n); }
+  return "Notes: " + names.slice(0, 4).join(", ") + (names.length > 4 ? " and " + (names.length - 4) + " more" : "");
+}}), (u, o) => fetch(u, o));
+
+const slot = {
+  get(k) { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (_) {} }
+};
+function saveCache() { if (store.hasToken()) slot.set(CACHE_SLOT, JSON.stringify(store.view())); }
+
+// Copy what the store holds into the page's maps, then redraw.
+function pull() {
+  const v = store.view();
+  J.clear();
+  for (const id of Object.keys(v.journal)) { const d = v.journal[id]; if (d && typeof d === "object") J.set(id, norm(d)); }
+  X.clear();
+  for (const id of Object.keys(v.extras)) {
+    const d = v.extras[id];
+    if (d && typeof d.name === "string") X.set(id, {name: d.name, type: String(d.type || ""), origin: String(d.origin || ""), desc: String(d.desc || "")});
+  }
+  const sig = () => extraItems.map(i => i.id + "\u0001" + i.name + "\u0001" + i.type).join("\u0002");
+  const before = sig();
+  rebuildExtras();
+  if (sig() !== before) renderExtraRow();
+  refresh(state.quiet);
+}
+
+function setSaved(text, bad) {
+  const el = $("#j-saved"); if (!el) return;
+  el.className = "saved" + (bad ? " bad" : ""); el.textContent = text;
+}
+function edit(id, patch, delay, quiet) {
+  if (state.mode !== "write") return;
+  const next = norm(Object.assign({}, rec(id), patch, {at: Date.now()}));
+  const body = {tried: next.tried, v: next.v, notes: next.notes, wish: next.wish, at: next.at};
+  if (next.aka) body.aka = next.aka;
+  state.quiet = !!quiet;
+  store.put("j", id, isBlank(next) ? null : body, delay == null ? 500 : delay);
+  state.quiet = false;
+  if (id === state.open) setSaved("Saving…");
+}
+function flushNotes() { return store.flush().catch(() => {}); }
+
+let retryTimer = null;
+store.on((type, e) => {
+  if (type === "change") { pull(); return; }
+  if (type === "saved") { saveCache(); if (state.open) setSaved("Saved."); renderList(); return; }
+  if (type !== "error") return;
+  const code = e && e.code;
+  if (code === "badkey") { state.note = "badkey"; state.mode = state.loaded ? "read" : "locked"; }
+  else if (code === "readonly") { state.note = "readonly"; state.mode = "read"; }
+  else { clearTimeout(retryTimer); retryTimer = setTimeout(flushNotes, 10000); }
+  setSync(); syncSheet();
+  if (state.open) setSaved(code === "badkey" ? "The key on this device no longer works. This change is not saved."
+    : code === "readonly" ? "This key cannot change the notes. This change is not saved."
+    : "Could not save yet. Trying again in a few seconds.", true);
+});
+
+const SYNC = {
+  loading: "Loading our notes…",
+  locked: "The notes are locked on this device.",
+  public: "You can read the notes. Unlock this device to change them.",
+  badkey: "The key on this device no longer works. Unlock again.",
+  noaccess: "The key on this device cannot open the notes. Unlock again with a new key.",
+  readonly: "The key on this device can read the notes but cannot change them.",
+  offline: "The notes cannot be reached right now. Trying again.",
+  stale: "These are the notes saved on this device. Checking for newer ones.",
+  busy: "GitHub is limiting requests right now. Trying again in a few minutes.",
+  nokeep: "This browser cannot keep the key. Paste it again on the next visit."
+};
+function setSync() {
+  $("#sync").textContent = SYNC[state.note] || "";
+  $("#btn-unlock").hidden = state.mode === "write";
+  $("#lock-row").hidden = !store.hasToken();
+}
+async function sync(force) {
+  let r;
+  try { r = await store.load(force); } catch (_) { r = "offline"; }
+  if (r === "ok" || r === "same") {
+    state.loaded = true;
+    if (!store.hasToken()) { state.mode = "read"; state.note = "public"; }
+    else if (state.note !== "readonly") { state.mode = "write"; if (state.note !== "nokeep") state.note = ""; }
+    if (r === "ok") saveCache();
+  } else if (r === "locked") {
+    state.loaded = false; state.mode = "locked"; state.note = "locked";
+  } else if (r === "badkey" || r === "noaccess") {
+    state.mode = state.loaded ? "read" : "locked"; state.note = r;
+  } else {
+    state.note = state.loaded ? "stale" : (r === "busy" ? "busy" : "offline");
+    if (!state.loaded) state.mode = "locked";
+  }
+  setSync(); refresh();
+  return r;
+}
+async function boot() {
+  const key = slot.get(KEY_SLOT);
+  if (key) {
+    store.setToken(key);
+    try {
+      const c = JSON.parse(slot.get(CACHE_SLOT) || "null");
+      if (c && c.journal) { store.seed(c); state.loaded = true; state.mode = "write"; state.note = "stale"; pull(); }
+    } catch (_) {}
+  }
+  setSync();
+  await sync(true);
+  setTimeout(() => $("#shelf").classList.add("is-poured"), 2200);
+  let tick = 0;
+  setInterval(() => {
+    tick++;
+    if (document.visibilityState !== "visible" || store.dirty()) return;
+    if (state.note === "locked") return;
+    if (store.hasToken() || tick % 5 === 0) sync(false);
+  }, 60000);
+}
+
+function openUnlock() {
+  $("#unlock-err").textContent = "";
+  const d = $("#unlock");
+  if (!d.open) { try { d.showModal(); } catch (_) { d.setAttribute("open", ""); } }
+  $("#unlock-key").focus();
+}
+async function unlock(ev) {
+  ev.preventDefault();
+  const input = $("#unlock-key"), err = $("#unlock-err"), go = $("#unlock-go");
+  const key = input.value.trim();
+  if (!key) { err.textContent = "Paste the key first."; input.focus(); return; }
+  const prev = slot.get(KEY_SLOT);
+  go.disabled = true; go.textContent = "Checking…"; err.textContent = "";
+  store.setToken(key);
+  let r;
+  try { r = await store.load(true); } catch (_) { r = "offline"; }
+  go.disabled = false; go.textContent = "Unlock";
+  if (r !== "ok") {
+    store.setToken(prev);
+    err.textContent = r === "badkey" ? "GitHub did not accept this key. Check that you pasted all of it."
+      : (r === "noaccess" || r === "locked") ? "This key cannot open the notes. It needs access to the " + GH.repo + " repository."
+      : r === "busy" ? "GitHub is limiting requests right now. Try again in a few minutes."
+      : "Could not reach GitHub. Check the connection and try again.";
+    return;
+  }
+  const kept = slot.set(KEY_SLOT, key);
+  state.loaded = true; state.mode = "write"; state.note = kept ? "" : "nokeep";
+  saveCache(); input.value = "";
+  $("#unlock").close();
+  setSync(); refresh();
+}
+function lock() {
+  flushNotes().then(() => {
+    slot.del(KEY_SLOT); slot.del(CACHE_SLOT);
+    store.setToken(""); store.reset();
+    state.loaded = false; state.mode = "locked"; state.note = "loading";
+    pull(); setSync(); sync(true);
+  });
+}
+
+/* ====================================================================
+   What next: a random pick
+   ==================================================================== */
+function untried() { return menuItems.filter(it => !rec(it.id).tried && !it.out && !it.struck); }
+function surprise() {
+  const pool = untried();
+  if (!pool.length) { $("#readout").textContent = "Every tea on the menu is marked as tried."; return; }
+  const listed = pool.filter(it => rec(it.id).wish);
+  const from = listed.length && Math.random() < 0.5 ? listed : pool;
+  const it = from[Math.floor(Math.random() * from.length)];
+  openSheet(it.id, !state.loaded ? "Picked at random from the menu." : from === listed ? "Picked at random from our list." : "Picked at random from the " + pool.length + " teas we have not tried.");
+}
+/* ====================================================================
+   Off-menu teas
+   ==================================================================== */
+function removeExtra(id) {
+  if (state.mode !== "write") return;
+  closeSheet();
+  store.put("x", id, null, 0);
+  store.put("j", id, null, 0);
+}
+
+/* ====================================================================
+   Events
+   ==================================================================== */
+function jumpTo(secId) {
+  if (!document.getElementById("s-" + secId)) { state.filter = "all"; state.q = ""; $("#q").value = ""; syncChips(); renderList(); }
+  const el = document.getElementById("s-" + secId);
+  if (el) el.scrollIntoView({behavior: reducedMotion() ? "auto" : "smooth", block: "start"});
+}
+function syncChips() { $$("#chips .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === state.filter))); }
+
+document.addEventListener("click", ev => {
+  const t = ev.target instanceof Element ? ev.target : null; if (!t) return;
+  if (t.closest("[data-unlock]")) { openUnlock(); return; }
+  const open = t.closest("[data-open]");
+  if (open) { openSheet(open.dataset.open); return; }
+  const jump = t.closest("[data-jump]");
+  if (jump) { jumpTo(jump.dataset.jump); return; }
+  const chip = t.closest("[data-f]");
+  if (chip) { state.filter = chip.dataset.f; syncChips(); renderList(); return; }
+  if (t.closest("[data-reset]")) { state.filter = "all"; state.q = ""; $("#q").value = ""; syncChips(); renderList(); return; }
+  const plant = t.closest("[data-plant]");
+  if (plant) { plant.classList.toggle("is-big"); return; }
+});
+$("#q").addEventListener("input", ev => { state.q = ev.target.value.trim().toLowerCase(); renderList(); });
+$("#search-toggle").addEventListener("click", ev => {
+  const on = $("#bar").classList.toggle("is-searching");
+  ev.currentTarget.setAttribute("aria-expanded", String(on));
+  if (on) $("#q").focus();
+  else if (state.q) { state.q = ""; $("#q").value = ""; renderList(); }
+});
+$("#btn-surprise").addEventListener("click", surprise);
+
+const sheet = $("#sheet");
+$("#sheet-x").addEventListener("click", closeSheet);
+sheet.addEventListener("click", ev => {
+  if (ev.target === sheet) { closeSheet(); return; }
+  const t = ev.target instanceof Element ? ev.target : null; if (!t || !state.open) return;
+  const id = state.open;
+  const vb = t.closest(".vbtn");
+  if (vb) { const v = Number(vb.dataset.v), r = rec(id); state.confirmClear = false; edit(id, r.tried && r.v === v ? {v:0} : {tried:true, v}); return; }
+  if (t.closest("#j-clear")) {
+    const btn = $("#j-clear");
+    if (!state.confirmClear) { state.confirmClear = true; btn.textContent = "Click again to clear the verdict and the notes"; return; }
+    state.confirmClear = false; $("#j-notes").value = "";
+    edit(id, {tried:false, v:0, notes:"", wish:false, aka:""});
+    return;
+  }
+  const rm = t.closest("#x-remove");
+  if (rm) {
+    if (rm.dataset.armed) { removeExtra(id); return; }
+    rm.dataset.armed = "1"; rm.textContent = "Click again to remove this tea and its notes"; return;
+  }
+});
+sheet.addEventListener("change", ev => {
+  const id = state.open; if (!id) return;
+  if (ev.target.id === "j-tried") edit(id, ev.target.checked ? {tried:true} : {tried:false, v:0});
+  if (ev.target.id === "j-wish") edit(id, {wish: ev.target.checked});
+});
+sheet.addEventListener("input", ev => {
+  const id = state.open; if (!id || ev.target.id !== "j-notes") return;
+  edit(id, {notes: ev.target.value}, 800, true);
+});
+sheet.addEventListener("focusout", ev => { if (ev.target.id === "j-notes") flushNotes(); });
+sheet.addEventListener("cancel", ev => { ev.preventDefault(); closeSheet(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") flushNotes();
+  else if (state.note !== "locked" && !store.dirty()) sync(false);
+});
+window.addEventListener("online", () => { flushNotes(); sync(false); });
+window.addEventListener("beforeunload", ev => { if (store.dirty()) { ev.preventDefault(); ev.returnValue = ""; } });
+$("#unlock-form").addEventListener("submit", unlock);
+$("#unlock-cancel").addEventListener("click", () => $("#unlock").close());
+$("#unlock").addEventListener("click", ev => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
+$("#btn-lock").addEventListener("click", ev => {
+  const b = ev.currentTarget;
+  if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Click again to lock this device"; return; }
+  delete b.dataset.armed; b.textContent = "Lock this device";
+  lock();
+});
+
+const readout = $("#readout"), READOUT = readout.textContent;
+const tell = ev => {
+  const c = ev.target instanceof Element ? ev.target.closest("[data-cup]") : null; if (!c) return;
+  const it = itemById(c.dataset.cup); if (it) readout.textContent = it.name + " · " + statusText(rec(it.id));
+};
+$("#shelf").addEventListener("pointerover", tell);
+$("#shelf").addEventListener("focusin", tell);
+$("#shelf").addEventListener("pointerleave", () => { readout.textContent = READOUT; });
+
+/* ====================================================================
+   Start
+   ==================================================================== */
+$("#jump").innerHTML = TYPES.map(t => '<button type="button" data-jump="' + SECTIONS.find(s => s.type === t.id).id + '">' + esc(t.name) + "</button>").join("");
+renderShelf();
+refresh();
+boot();
+})();
+</script>
+</body>
+</html>
