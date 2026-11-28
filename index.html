@@ -346,7 +346,7 @@ dialog{color:var(--ink)}
     </div>
     <div class="hero-actions">
       <button class="btn primary" type="button" id="btn-surprise">Surprise us</button>
-      <button class="btn" type="button" id="btn-unlock" data-unlock hidden>Unlock the notes</button>
+      <button class="btn" type="button" id="btn-unlock" data-unlock hidden>Unlock this device</button>
     </div>
     <p class="sync" id="sync" role="status">Loading our notes…</p>
   </div>
@@ -394,6 +394,7 @@ dialog{color:var(--ink)}
   <p>Menu text and prices come from photos of the teahouse menu taken in November 2026. A few words and prices sat under glare; those are a best reading, and uncertain prices carry a question mark. The colors of the cups are illustrations, not measurements.</p>
   <p>The short notes on each style and the pictures are ours, not the teahouse’s. Botanical plates, all in the public domain and taken from Wikimedia Commons: Köhler’s <i>Medizinal-Pflanzen</i> (1887–1898), Thomé’s <i>Flora von Deutschland</i> (1885), Blanco’s <i>Flora de Filipinas</i> (about 1880), Siebold and Zuccarini’s <i>Flora Japonica</i>, Curtis’s <i>Botanical Magazine</i> (1796), and the U.S. Department of Agriculture Pomological Watercolor Collection, National Agricultural Library (A. A. Newton, 1905).</p>
   <p>This is a personal journal. The teahouse did not make it and is not responsible for it.</p>
+  <p id="unlock-row" hidden><button type="button" class="link" data-unlock>Unlock this device</button> to add or change notes.</p>
   <p id="lock-row" hidden>This device can change the notes. <button type="button" class="link" id="btn-lock">Lock this device</button></p>
 </footer>
 
@@ -409,8 +410,8 @@ dialog{color:var(--ink)}
 
 <dialog class="modal" id="unlock" aria-labelledby="unlock-h">
   <form class="modal-in" id="unlock-form" novalidate>
-    <h2 id="unlock-h">Unlock the notes</h2>
-    <p class="hint">Paste the key once on each phone or computer. It stays in this browser.</p>
+    <h2 id="unlock-h">Unlock this device</h2>
+    <p class="hint">Paste the key to add or change notes. You do this once on each phone or computer. The key stays in this browser.</p>
     <input type="text" name="username" autocomplete="username" value="Tea para ti" hidden>
     <label for="unlock-key">Key</label>
     <input id="unlock-key" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
@@ -787,7 +788,7 @@ const entriesBySec = new Map(SECTIONS.map(s => [s.id, MENU.filter(e => e.s === s
 /* ====================================================================
    State
    ==================================================================== */
-const state = {filter:"all", q:"", open:null, why:"", mode:"locked", note:"loading", loaded:false, quiet:false,
+const state = {filter:"all", q:"", open:null, why:"", mode:"locked", note:"loading", loaded:false, quiet:false, badKey:false,
                listSig:"", confirmClear:false};
 const J = new Map();       // journal: tea id -> record
 const X = new Map();       // off-menu teas: id -> {name,type,origin,desc}
@@ -1085,7 +1086,7 @@ function buildSheet(it) {
     '<div class="jrow"><label class="check"><input type="checkbox" id="j-wish"><span>On our list for a next visit</span></label>' +
     '<button type="button" class="link" id="j-clear">Clear this entry</button></div>' +
     '<p class="saved" id="j-saved" role="status"></p>' +
-    '<button type="button" class="btn small" id="j-unlock" data-unlock hidden>Unlock the notes</button></section>';
+    '<button type="button" class="btn small" id="j-unlock" data-unlock hidden>Unlock this device</button></section>';
 
   const plants = it.plants.map(plantHTML).join("");
   html += '<section class="block"><h3>About this style</h3><p class="about-text">' + esc(sec.about) + "</p>" +
@@ -1113,7 +1114,7 @@ function syncSheet() {
   const clear = $("#j-clear"); clear.disabled = off || isBlank(r); clear.hidden = off;
   if (!state.confirmClear) clear.textContent = "Clear this entry";
   $("#j-unlock").hidden = !off;
-  if (off) { const s = $("#j-saved"); s.className = "saved"; s.textContent = state.loaded ? "Unlock this device to change the notes." : "The notes are locked on this device."; }
+  if (off) { const s = $("#j-saved"); s.className = "saved"; s.textContent = state.loaded ? "This device cannot change the notes yet." : "The notes are locked on this device."; }
   $$("#sheet [data-sib]").forEach(b => {
     const s = itemById(b.dataset.sib); if (!s) return;
     const sr = rec(s.id);
@@ -1149,7 +1150,7 @@ const KEY_SLOT = "tea-para-ti.key", CACHE_SLOT = "tea-para-ti.notes";
 function createStore(cfg, fetchFn) {
   const repoUrl = "https://api.github.com/repos/" + cfg.owner + "/" + cfg.repo;
   const fileUrl = repoUrl + "/contents/" + cfg.path;
-  let token = "", sha = "", etag = "";
+  let token = "", sha = "", etag = "", rawText = "";
   let remote = {journal:{}, extras:{}};   // what GitHub holds, as last read or written
   const pending = new Map();              // edits not yet on GitHub: "j:<id>" or "x:<id>" -> value, null to delete
   let saving = null, timer = null;
@@ -1180,8 +1181,14 @@ function createStore(cfg, fetchFn) {
   // Read the file. "ok" new content, "same" unchanged, "locked" no key and no access,
   // "badkey" GitHub rejected the key, "noaccess" the key cannot open this repository, "busy" rate limit.
   async function load(force) {
-    const res = await fetchFn(fileUrl + "?ref=" + encodeURIComponent(cfg.branch),
-                              {headers: headers(!force && etag ? {"If-None-Match": etag} : null), cache: "no-store"});
+    let res;
+    try {
+      res = await fetchFn(fileUrl + "?ref=" + encodeURIComponent(cfg.branch),
+                          {headers: headers(!force && etag ? {"If-None-Match": etag} : null), cache: "no-store"});
+    } catch (e) {
+      if (token) throw e;
+      return loadRaw();
+    }
     if (res.status === 304) return "same";
     if (res.status === 200) {
       const body = await res.json(), data = decode(body.content);
@@ -1190,10 +1197,26 @@ function createStore(cfg, fetchFn) {
       emit("change");
       return "ok";
     }
-    if (res.status === 403 && res.headers.get("x-ratelimit-remaining") === "0") return "busy";
+    if (!token) return res.status === 404 ? "locked" : loadRaw();
+    if (res.status === 429 || (res.status === 403 && res.headers.get("x-ratelimit-remaining") === "0")) return "busy";
     if (res.status === 401) return "badkey";
-    if (res.status === 403 || res.status === 404) return token ? "noaccess" : "locked";
+    if (res.status === 403 || res.status === 404) return "noaccess";
     return "error";
+  }
+
+  // Without a key GitHub answers 60 requests an hour for each network address, and a shared
+  // network can use them up. Past that, read the public copy of the file, which can be five minutes old.
+  async function loadRaw() {
+    const res = await fetchFn("https://raw.githubusercontent.com/" + cfg.owner + "/" + cfg.repo + "/" + cfg.branch + "/" + cfg.path,
+                              {cache: "no-store"});
+    if (res.status === 404) return "locked";
+    if (res.status !== 200) return "busy";
+    const data = await res.json(), text = JSON.stringify(data);
+    if (text === rawText) return "same";
+    rawText = text; sha = ""; etag = "";
+    remote = {journal: data.journal || {}, extras: data.extras || {}};
+    emit("change");
+    return "ok";
   }
 
   // Write every pending edit in one commit. If someone else saved first, reread, reapply, retry.
@@ -1248,7 +1271,7 @@ function createStore(cfg, fetchFn) {
     setToken: t => { token = t || ""; etag = ""; },
     hasToken: () => !!token,
     seed: data => { remote = {journal: (data && data.journal) || {}, extras: (data && data.extras) || {}}; },
-    reset: () => { pending.clear(); remote = {journal:{}, extras:{}}; sha = ""; etag = ""; },
+    reset: () => { pending.clear(); remote = {journal:{}, extras:{}}; sha = ""; etag = ""; rawText = ""; },
     on: f => { subs.push(f); }
   };
 }
@@ -1265,7 +1288,7 @@ const slot = {
   set(k, v) { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } },
   del(k) { try { localStorage.removeItem(k); } catch (_) {} }
 };
-function saveCache() { if (store.hasToken()) slot.set(CACHE_SLOT, JSON.stringify(store.view())); }
+function saveCache() { slot.set(CACHE_SLOT, JSON.stringify(store.view())); }
 
 // Copy what the store holds into the page's maps, then redraw.
 function pull() {
@@ -1306,7 +1329,7 @@ store.on((type, e) => {
   if (type === "saved") { saveCache(); if (state.open) setSaved("Saved."); renderList(); return; }
   if (type !== "error") return;
   const code = e && e.code;
-  if (code === "badkey") { state.note = "badkey"; state.mode = state.loaded ? "read" : "locked"; }
+  if (code === "badkey") { state.badKey = true; state.note = "badkey"; state.mode = state.loaded ? "read" : "locked"; }
   else if (code === "readonly") { state.note = "readonly"; state.mode = "read"; }
   else { clearTimeout(retryTimer); retryTimer = setTimeout(flushNotes, 10000); }
   setSync(); syncSheet();
@@ -1318,31 +1341,37 @@ store.on((type, e) => {
 const SYNC = {
   loading: "Loading our notes…",
   locked: "The notes are locked on this device.",
-  public: "You can read the notes. Unlock this device to change them.",
-  badkey: "The key on this device no longer works. Unlock again.",
+  badkey: "The key on this device no longer works. Unlock this device again to change the notes.",
   noaccess: "The key on this device cannot open the notes. Unlock again with a new key.",
   readonly: "The key on this device can read the notes but cannot change them.",
   offline: "The notes cannot be reached right now. Trying again.",
-  stale: "These are the notes saved on this device. Checking for newer ones.",
+  stale: "These notes were saved on this device earlier. Newer ones cannot be reached right now.",
   busy: "GitHub is limiting requests right now. Trying again in a few minutes.",
   nokeep: "This browser cannot keep the key. Paste it again on the next visit."
 };
 function setSync() {
   $("#sync").textContent = SYNC[state.note] || "";
-  $("#btn-unlock").hidden = state.mode === "write";
-  $("#lock-row").hidden = !store.hasToken();
+  $("#btn-unlock").hidden = state.mode !== "locked" || state.note === "loading";
+  $("#unlock-row").hidden = state.mode !== "read";
+  $("#lock-row").hidden = state.mode !== "write";
 }
 async function sync(force) {
   let r;
   try { r = await store.load(force); } catch (_) { r = "offline"; }
+  if (r === "badkey" && store.hasToken()) {
+    // GitHub rejected the key on this device. Read the notes without it.
+    store.setToken(""); state.badKey = true;
+    try { r = await store.load(true); } catch (_) { r = "offline"; }
+  }
   if (r === "ok" || r === "same") {
     state.loaded = true;
-    if (!store.hasToken()) { state.mode = "read"; state.note = "public"; }
+    if (!store.hasToken()) { state.mode = "read"; state.note = state.badKey ? "badkey" : ""; }
     else if (state.note !== "readonly") { state.mode = "write"; if (state.note !== "nokeep") state.note = ""; }
     if (r === "ok") saveCache();
   } else if (r === "locked") {
-    state.loaded = false; state.mode = "locked"; state.note = "locked";
-  } else if (r === "badkey" || r === "noaccess") {
+    store.reset(); slot.del(CACHE_SLOT); pull();
+    state.loaded = false; state.mode = "locked"; state.note = state.badKey ? "badkey" : "locked";
+  } else if (r === "noaccess") {
     state.mode = state.loaded ? "read" : "locked"; state.note = r;
   } else {
     state.note = state.loaded ? "stale" : (r === "busy" ? "busy" : "offline");
@@ -1353,13 +1382,11 @@ async function sync(force) {
 }
 async function boot() {
   const key = slot.get(KEY_SLOT);
-  if (key) {
-    store.setToken(key);
-    try {
-      const c = JSON.parse(slot.get(CACHE_SLOT) || "null");
-      if (c && c.journal) { store.seed(c); state.loaded = true; state.mode = "write"; state.note = "stale"; pull(); }
-    } catch (_) {}
-  }
+  if (key) store.setToken(key);
+  try {
+    const c = JSON.parse(slot.get(CACHE_SLOT) || "null");
+    if (c && c.journal) { store.seed(c); state.loaded = true; state.mode = key ? "write" : "read"; state.note = ""; pull(); }
+  } catch (_) {}
   setSync();
   await sync(true);
   setTimeout(() => $("#shelf").classList.add("is-poured"), 2200);
@@ -1367,7 +1394,7 @@ async function boot() {
   setInterval(() => {
     tick++;
     if (document.visibilityState !== "visible" || store.dirty()) return;
-    if (state.note === "locked") return;
+    if (state.mode === "locked" && state.note !== "offline" && state.note !== "busy") return;
     if (store.hasToken() || tick % 5 === 0) sync(false);
   }, 60000);
 }
@@ -1398,16 +1425,17 @@ async function unlock(ev) {
     return;
   }
   const kept = slot.set(KEY_SLOT, key);
-  state.loaded = true; state.mode = "write"; state.note = kept ? "" : "nokeep";
+  state.loaded = true; state.mode = "write"; state.badKey = false; state.note = kept ? "" : "nokeep";
   saveCache(); input.value = "";
   $("#unlock").close();
   setSync(); refresh();
+  flushNotes();
 }
 function lock() {
   flushNotes().then(() => {
     slot.del(KEY_SLOT); slot.del(CACHE_SLOT);
     store.setToken(""); store.reset();
-    state.loaded = false; state.mode = "locked"; state.note = "loading";
+    state.loaded = false; state.mode = "locked"; state.badKey = false; state.note = "loading";
     pull(); setSync(); sync(true);
   });
 }
@@ -1500,7 +1528,7 @@ sheet.addEventListener("focusout", ev => { if (ev.target.id === "j-notes") flush
 sheet.addEventListener("cancel", ev => { ev.preventDefault(); closeSheet(); });
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") flushNotes();
-  else if (state.note !== "locked" && !store.dirty()) sync(false);
+  else if (state.mode !== "locked" && !store.dirty()) sync(false);
 });
 window.addEventListener("online", () => { flushNotes(); sync(false); });
 window.addEventListener("beforeunload", ev => { if (store.dirty()) { ev.preventDefault(); ev.returnValue = ""; } });
