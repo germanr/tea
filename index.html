@@ -207,7 +207,7 @@ main{display:grid;gap:26px;padding-block:26px 44px}
 .tag{display:inline-block;font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--ink-2);white-space:nowrap}
 .tag.out{color:var(--seal);border-color:var(--seal)}
 .empty{padding:40px 12px;text-align:center;color:var(--ink-3)}
-.empty .btn{margin-top:14px}
+.empty .btn{margin:14px 4px 0}
 .footnote{padding:12px 12px 6px;font-size:13.5px;font-style:italic;color:var(--ink-3)}
 
 footer{padding-block:6px 56px;font-size:13.5px;color:var(--ink-3);display:grid;gap:8px;max-width:1120px}
@@ -290,14 +290,15 @@ dialog{color:var(--ink)}
 .plant.is-big .plate-card{padding:9px;aspect-ratio:auto}
 .plant.is-big .plate-card img{inline-size:100%;max-block-size:none}
 
-/* ---------- unlock dialog ---------- */
+/* ---------- dialogs: unlock, add a tea ---------- */
 .modal{border:1px solid var(--line);border-radius:6px;padding:0;background:var(--slab);inline-size:min(440px,calc(100% - 32px));max-height:calc(100% - 32px)}
 .modal::backdrop{background:var(--scrim)}
 .modal-in{display:grid;gap:6px;padding:24px}
 .modal-in h2{font:400 26px/1.15 var(--f-display)}
 .hint{font-size:14.5px;color:var(--ink-3);margin-bottom:6px}
 .modal-in label{font-size:13px;color:var(--ink-3);margin-top:8px}
-.modal-in input{inline-size:100%;border:1px solid var(--line);background:var(--stone);border-radius:6px;padding:10px 12px;font-size:16px}
+.modal-in input,.modal-in select,.modal-in textarea{inline-size:100%;border:1px solid var(--line);background:var(--stone);border-radius:6px;padding:10px 12px;font-size:16px}
+.modal-in textarea{display:block;min-height:92px;resize:vertical;line-height:1.5}
 .err{font-size:14px;color:var(--seal);min-height:1.4em}
 .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
 #j-unlock{margin-top:10px}
@@ -347,12 +348,13 @@ dialog{color:var(--ink)}
     <div class="hero-actions">
       <button class="btn primary" type="button" id="btn-surprise">Surprise us</button>
       <button class="btn" type="button" id="btn-unlock" data-unlock hidden>Unlock this device</button>
+      <button class="btn quiet" type="button" id="btn-add" data-add hidden>Add a tea that is off the menu</button>
     </div>
     <p class="sync" id="sync" role="status">Loading our notes…</p>
   </div>
   <figure class="plate hero-plate">
     <span class="plate-card"><img src="plates/camellia.jpg" alt="Botanical plate of the tea plant: a flowering branch with leaves, buds, flowers and seed capsules."></span>
-    <figcaption><i>Camellia sinensis</i>, the tea plant. Every green, white, oolong, black and puer tea on this menu comes from it.</figcaption>
+    <figcaption>The tea plant, <i>Camellia sinensis</i>.</figcaption>
   </figure>
 </header>
 
@@ -391,9 +393,6 @@ dialog{color:var(--ink)}
 <main class="wrap is-loading" id="menu"></main>
 
 <footer class="wrap">
-  <p>Menu text and prices come from photos of the teahouse menu taken in November 2026. A few words and prices sat under glare; those are a best reading, and uncertain prices carry a question mark. The colors of the cups are illustrations, not measurements.</p>
-  <p>The short notes on each style and the pictures are ours, not the teahouse’s. Botanical plates, all in the public domain and taken from Wikimedia Commons: Köhler’s <i>Medizinal-Pflanzen</i> (1887–1898), Thomé’s <i>Flora von Deutschland</i> (1885), Blanco’s <i>Flora de Filipinas</i> (about 1880), Siebold and Zuccarini’s <i>Flora Japonica</i>, Curtis’s <i>Botanical Magazine</i> (1796), and the U.S. Department of Agriculture Pomological Watercolor Collection, National Agricultural Library (A. A. Newton, 1905).</p>
-  <p>This is a personal journal. The teahouse did not make it and is not responsible for it.</p>
   <p id="unlock-row" hidden><button type="button" class="link" data-unlock>Unlock this device</button> to add or change notes.</p>
   <p id="lock-row" hidden>This device can change the notes. <button type="button" class="link" id="btn-lock">Lock this device</button></p>
 </footer>
@@ -423,6 +422,28 @@ dialog{color:var(--ink)}
   </form>
 </dialog>
 
+<dialog class="modal" id="add" aria-labelledby="add-h">
+  <form class="modal-in" id="add-form" novalidate>
+    <h2 id="add-h">Add a tea that is off the menu</h2>
+    <label for="add-name">Name</label>
+    <input id="add-name" maxlength="120" autocomplete="off">
+    <label for="add-type">Style</label>
+    <select id="add-type">
+      <option value="green">Green</option><option value="white">White</option><option value="oolong">Oolong</option>
+      <option value="black">Black</option><option value="puer">Puer</option><option value="blend">Blend</option><option value="herbal">Herbal</option>
+    </select>
+    <label for="add-origin">Origin (optional)</label>
+    <input id="add-origin" maxlength="120" autocomplete="off">
+    <label for="add-desc">What the teahouse says about it (optional)</label>
+    <textarea id="add-desc" maxlength="1000"></textarea>
+    <p class="err" id="add-err" role="alert"></p>
+    <div class="modal-actions">
+      <button class="btn quiet" type="button" id="add-cancel">Cancel</button>
+      <button class="btn primary" type="submit">Add tea</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
 (() => {
 "use strict";
@@ -442,7 +463,7 @@ const SECTIONS = [
   {id:"green", type:"green", title:"Green Tea", han:"綠茶", ox:"Not oxidized",
    about:"The leaf is heated soon after picking, so it does not oxidize. Chinese green teas are mostly fired in a pan, which gives a toasty, nutty edge."},
   {id:"japan", type:"green", title:"Green Tea from Japan", han:"緑茶", hl:"ja", ox:"Not oxidized",
-   about:"Japanese green teas are steamed, not pan-fired. Steam keeps the leaf vivid green and gives the grassy, marine taste."},
+   about:"Japanese green teas are steamed, which keeps the leaf vivid green and gives the grassy, marine taste."},
   {id:"matcha", type:"green", title:"Matcha", han:"抹茶", hl:"ja", ox:"Not oxidized",
    about:"Shade-grown leaf, ground to a fine powder and whisked into the water. You drink the whole leaf."},
   {id:"white", type:"white", title:"White Tea", han:"白茶", ox:"Slightly oxidized",
@@ -1035,7 +1056,8 @@ function renderList() {
       : state.filter === "fav" ? "No favorites yet."
       : state.filter === "tried" ? "Nothing is marked as tried yet. Open a tea and pick what we thought of it."
       : "No tea matches.";
-    html = '<div class="empty"><p>' + what + '</p><button type="button" class="btn" data-reset>Show the whole menu</button></div>';
+    html = '<div class="empty"><p>' + what + '</p><button type="button" class="btn" data-reset>Show the whole menu</button>' +
+      (state.q && state.loaded ? '<button type="button" class="btn quiet" data-add="q">Add a tea that is off the menu</button>' : "") + "</div>";
   }
   host.innerHTML = html;
   if (focused) { const el = host.querySelector('[data-open="' + CSS.escape(focused) + '"]'); if (el) el.focus({preventScroll:true}); }
@@ -1091,7 +1113,7 @@ function buildSheet(it) {
   const plants = it.plants.map(plantHTML).join("");
   html += '<section class="block"><h3>About this style</h3><p class="about-text">' + esc(sec.about) + "</p>" +
     (plants ? '<div class="plants">' + plants + "</div>" : "") + "</section>";
-  if (it.extra) html += '<section class="block"><button type="button" class="link" id="x-remove">Remove this tea from the journal</button></section>';
+  if (it.extra) html += '<section class="block" id="x-remove-block"><button type="button" class="link" id="x-remove">Remove this tea from the journal</button></section>';
 
   $("#sheet-body").innerHTML = html;
   $("#j-notes").value = rec(it.id).notes || "";
@@ -1114,6 +1136,7 @@ function syncSheet() {
   const clear = $("#j-clear"); clear.disabled = off || isBlank(r); clear.hidden = off;
   if (!state.confirmClear) clear.textContent = "Clear this entry";
   $("#j-unlock").hidden = !off;
+  const rm = $("#x-remove-block"); if (rm) rm.hidden = off;
   if (off) { const s = $("#j-saved"); s.className = "saved"; s.textContent = state.loaded ? "This device cannot change the notes yet." : "The notes are locked on this device."; }
   $$("#sheet [data-sib]").forEach(b => {
     const s = itemById(b.dataset.sib); if (!s) return;
@@ -1352,6 +1375,7 @@ const SYNC = {
 function setSync() {
   $("#sync").textContent = SYNC[state.note] || "";
   $("#btn-unlock").hidden = state.mode !== "locked" || state.note === "loading";
+  $("#btn-add").hidden = state.mode === "locked";
   $("#unlock-row").hidden = state.mode !== "read";
   $("#lock-row").hidden = state.mode !== "write";
 }
@@ -1399,7 +1423,9 @@ async function boot() {
   }, 60000);
 }
 
-function openUnlock() {
+let afterUnlock = null;   // what to open once the key is accepted
+function openUnlock(next) {
+  afterUnlock = typeof next === "function" ? next : null;
   $("#unlock-err").textContent = "";
   const d = $("#unlock");
   if (!d.open) { try { d.showModal(); } catch (_) { d.setAttribute("open", ""); } }
@@ -1427,9 +1453,11 @@ async function unlock(ev) {
   const kept = slot.set(KEY_SLOT, key);
   state.loaded = true; state.mode = "write"; state.badKey = false; state.note = kept ? "" : "nokeep";
   saveCache(); input.value = "";
+  const next = afterUnlock; afterUnlock = null;
   $("#unlock").close();
   setSync(); refresh();
   flushNotes();
+  if (next) next();
 }
 function lock() {
   flushNotes().then(() => {
@@ -1455,6 +1483,38 @@ function surprise() {
 /* ====================================================================
    Off-menu teas
    ==================================================================== */
+function slug(s) { return String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "tea"; }
+function openAdd(name) {
+  $("#add-err").textContent = "";
+  if (name) $("#add-name").value = name;
+  const d = $("#add");
+  if (!d.open) { try { d.showModal(); } catch (_) { d.setAttribute("open", ""); } }
+  $("#add-name").focus();
+}
+// Adding a tea changes the notes, so a device without the key is asked for the key first.
+function startAdd(name) {
+  if (state.mode === "write") openAdd(name);
+  else openUnlock(() => openAdd(name));
+}
+function addExtra(ev) {
+  ev.preventDefault();
+  const err = $("#add-err"); err.textContent = "";
+  const name = $("#add-name").value.trim().replace(/\s+/g, " ");
+  if (!name) { err.textContent = "Give the tea a name."; $("#add-name").focus(); return; }
+  if (state.mode !== "write") { err.textContent = "This device cannot change the notes. Unlock it first."; return; }
+  const key = name.toLowerCase();
+  const same = allItems().find(i => i.name.toLowerCase() === key || i.entry.n.toLowerCase() === key);
+  let id = same ? same.id : "";
+  if (!same) {
+    const base = "x-" + slug(name);
+    id = base;
+    for (let n = 2; itemById(id); n++) id = base + "-" + n;
+    store.put("x", id, {name, type: $("#add-type").value, origin: $("#add-origin").value.trim(), desc: $("#add-desc").value.trim()}, 0);
+  }
+  $("#add").close(); $("#add-form").reset();
+  openSheet(id, !same ? "" : same.extra ? "This tea was already in the journal." : "This tea is on the menu.");
+  if (!same) setSaved("Saving…");
+}
 function removeExtra(id) {
   if (state.mode !== "write") return;
   closeSheet();
@@ -1475,6 +1535,8 @@ function syncChips() { $$("#chips .chip").forEach(b => b.setAttribute("aria-pres
 document.addEventListener("click", ev => {
   const t = ev.target instanceof Element ? ev.target : null; if (!t) return;
   if (t.closest("[data-unlock]")) { openUnlock(); return; }
+  const add = t.closest("[data-add]");
+  if (add) { startAdd(add.dataset.add === "q" ? $("#q").value.trim() : ""); return; }
   const open = t.closest("[data-open]");
   if (open) { openSheet(open.dataset.open); return; }
   const jump = t.closest("[data-jump]");
@@ -1535,6 +1597,8 @@ window.addEventListener("beforeunload", ev => { if (store.dirty()) { ev.preventD
 $("#unlock-form").addEventListener("submit", unlock);
 $("#unlock-cancel").addEventListener("click", () => $("#unlock").close());
 $("#unlock").addEventListener("click", ev => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
+$("#add-form").addEventListener("submit", addExtra);
+$("#add-cancel").addEventListener("click", () => { $("#add").close(); $("#add-form").reset(); });
 $("#btn-lock").addEventListener("click", ev => {
   const b = ev.currentTarget;
   if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Click again to lock this device"; return; }
