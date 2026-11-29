@@ -361,7 +361,7 @@ dialog{color:var(--ink)}
 <section class="shelf wrap" aria-labelledby="shelf-h">
   <div class="shelf-box">
     <div class="shelf-head">
-      <h2 id="shelf-h">The shelf</h2>
+      <h2 id="shelf-h">All the teas</h2>
       <p class="readout" id="readout">One cup for each tea. Select a cup to open it.</p>
     </div>
     <div class="shelf-rows" id="shelf"></div>
@@ -461,40 +461,40 @@ const TYPES = [
 
 const SECTIONS = [
   {id:"green", type:"green", title:"Green Tea", han:"綠茶", ox:"Not oxidized",
-   about:"The leaf is heated soon after picking, so it does not oxidize. Chinese green teas are mostly fired in a pan, which gives a toasty, nutty edge."},
+   about:"The leaf is heated soon after picking, so it does not oxidize. Chinese green teas are mostly fired in a pan, which gives them a toasty, nutty taste."},
   {id:"japan", type:"green", title:"Green Tea from Japan", han:"緑茶", hl:"ja", ox:"Not oxidized",
-   about:"Japanese green teas are steamed, which keeps the leaf vivid green and gives the grassy, marine taste."},
+   about:"Japanese green teas are steamed, which keeps the leaf bright green and gives them a grassy, marine taste."},
   {id:"matcha", type:"green", title:"Matcha", han:"抹茶", hl:"ja", ox:"Not oxidized",
-   about:"Shade-grown leaf, ground to a fine powder and whisked into the water. You drink the whole leaf."},
+   about:"Matcha is shade-grown leaf ground to a fine powder. The powder is whisked into the water, so you drink the whole leaf."},
   {id:"white", type:"white", title:"White Tea", han:"白茶", ox:"Slightly oxidized",
-   about:"Buds and young leaves, withered and dried. No rolling and no firing, so a little oxidation happens by itself."},
+   about:"White tea is buds and young leaves that are withered and dried. The leaf is not rolled or fired, so it oxidizes a little by itself."},
   {id:"light-oolong", type:"oolong", title:"Light Oolong", han:"烏龍茶", ox:"Lightly oxidized",
-   about:"Oolong is partly oxidized, between green and black tea. Light oolongs stay near the green end: floral, with little or no roast."},
+   about:"Oolong is partly oxidized, more than green tea and less than black tea. Light oolongs are the closest to green tea. They taste floral and have little or no roast."},
   {id:"high-mountain", type:"oolong", title:"Taiwan High Mountain Light Oolong", han:"高山烏龍茶", ox:"Lightly oxidized",
-   about:"Taiwanese oolongs grown above about 1,000 meters. Cool air slows the leaf, and the cup comes out thicker and sweeter."},
+   about:"These oolongs grow in Taiwan above about 1,000 meters. The leaf grows slowly in the cool air, and the tea is thicker and sweeter."},
   {id:"dark-oolong", type:"oolong", title:"Dark Oolong", han:"烏龍茶", ox:"More oxidized, often roasted",
-   about:"More oxidation, more roast, or both. The cup moves from gold to amber, with nutty and caramel notes."},
+   about:"Dark oolongs are more oxidized, more roasted, or both. The tea is gold to amber and tastes of nuts and caramel."},
   {id:"cliff", type:"oolong", title:"Wu Yi Shan Cliff Tea – “Yan Cha”", ox:"More oxidized, charcoal roasted",
    menu:"Our cliff tea is sourced from within the Wuyishan National Park",
-   about:"Oolongs from the rocky gorges of the Wuyi Mountains in Fujian, roasted over charcoal. Yan cha means rock tea."},
+   about:"These oolongs grow in the rocky gorges of the Wuyi Mountains in Fujian and are roasted over charcoal. Yan cha means rock tea."},
   {id:"black-china", type:"black", title:"Black Tea, China & Taiwan", han:"紅茶", ox:"Fully oxidized",
-   about:"Fully oxidized leaf. The Chinese name is hong cha, red tea, after the color of the cup."},
+   about:"Black tea is fully oxidized. Its Chinese name is hong cha, red tea, after the color of the brewed tea."},
   {id:"black-nepal", type:"black", title:"Nepal Black Tea", han:"काली चाय", hl:"ne", ox:"Fully oxidized",
-   about:"Grown on Himalayan slopes next to Darjeeling. Ilam, named on this page, borders the Darjeeling district."},
+   about:"These teas grow on Himalayan slopes next to Darjeeling. The Mai Tea Estate is in Ilam, a district that borders Darjeeling."},
   {id:"black-india", type:"black", title:"India Black Tea", ox:"Fully oxidized",
    about:"Darjeeling is picked in seasons called flushes: first in spring, second in early summer, then autumn. Assam is the malty lowland tea. Nilgiri grows in the southern hills."},
   {id:"raw-puer", type:"puer", title:"Raw Puer (Sheng Puer Cha)", han:"生普洱茶", ox:"Sun-dried, ages over years",
-   about:"Sun-dried Yunnan leaf, often pressed into cakes, that changes slowly with age. Young raw puer is bright and brisk."},
+   about:"Raw puer is sun-dried leaf from Yunnan, often pressed into cakes. It changes slowly as it ages. Young raw puer tastes bright and brisk."},
   {id:"dark-puer", type:"puer", title:"Dark Puer (Shu Puer Cha)", han:"熟普洱茶", ox:"Fermented",
-   about:"Yunnan leaf that is piled and fermented for weeks before it is dried. The cup is dark, earthy and smooth."},
+   about:"Dark puer is leaf from Yunnan that is piled and fermented for weeks before it is dried. The tea is dark and tastes earthy and smooth."},
   {id:"blends", type:"blend", title:"House Blends", ox:"",
-   about:"Blended or prepared in the teahouse."},
+   about:"The teahouse blends or prepares these teas itself."},
   {id:"herbal", type:"herbal", title:"Pure Herbals / Tisanes", ox:"",
    foot:"* next to the tea name means it works in our 3 tea tasting",
-   about:"Not from the tea plant. All are caffeine-free except yerba mate."}
+   about:"Herbals come from plants other than the tea plant. All of them are caffeine-free except yerba mate."}
 ];
 const EXTRA_SEC = {id:"extra", type:"extra", title:"Off the menu", ox:"",
-  about:"Teas we had that are not on the menu pages photographed in November 2026."};
+  about:"These teas are not on the menu we photographed in November 2026."};
 
 const MENU = [
   /* ---- Green Tea ---- */
@@ -1113,7 +1113,7 @@ function buildSheet(it) {
   const plants = it.plants.map(plantHTML).join("");
   html += '<section class="block"><h3>About this style</h3><p class="about-text">' + esc(sec.about) + "</p>" +
     (plants ? '<div class="plants">' + plants + "</div>" : "") + "</section>";
-  if (it.extra) html += '<section class="block" id="x-remove-block"><button type="button" class="link" id="x-remove">Remove this tea from the journal</button></section>';
+  if (it.extra) html += '<section class="block" id="x-remove-block"><button type="button" class="link" id="x-remove">Remove this tea</button></section>';
 
   $("#sheet-body").innerHTML = html;
   $("#j-notes").value = rec(it.id).notes || "";
@@ -1512,7 +1512,7 @@ function addExtra(ev) {
     store.put("x", id, {name, type: $("#add-type").value, origin: $("#add-origin").value.trim(), desc: $("#add-desc").value.trim()}, 0);
   }
   $("#add").close(); $("#add-form").reset();
-  openSheet(id, !same ? "" : same.extra ? "This tea was already in the journal." : "This tea is on the menu.");
+  openSheet(id, !same ? "" : same.extra ? "We already added this tea." : "This tea is on the menu.");
   if (!same) setSaved("Saving…");
 }
 function removeExtra(id) {

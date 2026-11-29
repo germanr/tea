@@ -10,7 +10,7 @@ The page lists every tea on the menu with the teahouse's descriptions and prices
 
 - `index.html` is the whole page: markup, styles, the menu (the `MENU` array) and the script.
 - `plates/` holds public-domain botanical plates from Wikimedia Commons. The sources are listed under "Pictures" below.
-- The notes are not in this repository. They are one file, `notes.json`, in the public repository `germanr/tea-notes`. The page reads and saves that file through the GitHub API, and each save is one commit there. Anyone who opens the page can read the notes.
+- The notes are one file, `notes.json`, in a separate public repository, `germanr/tea-notes`. The page reads and saves that file through the GitHub API, and each save is one commit there. Anyone who opens the page can read the notes.
 - A device needs a key to add or change notes. The key is a fine-grained personal access token with read and write access to the contents of `tea-notes` and nothing else. The page asks for it once and keeps it in the browser.
 - Without a key, GitHub answers 60 API requests an hour for each network address. Past that limit the page reads the copy of the file on `raw.githubusercontent.com`, which can be five minutes old.
 - A tea that is not on the menu is added from the page with the button "Add a tea that is off the menu". It is stored under `extras` in `notes.json`, and its `id` starts with `x-`.
