@@ -165,11 +165,9 @@ main{display:grid;gap:26px;padding-block:26px 44px}
 .page-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:start;padding-inline:12px;margin-bottom:12px}
 .page-title{font:400 clamp(24px,3.2vw,32px)/1.15 var(--f-display);text-wrap:balance}
 .page-han{font-size:.8em;color:var(--ink-3);margin-left:.45em;white-space:nowrap}
-.page-about{grid-column:1;color:var(--ink-3);font-size:14.5px;max-width:64ch}
 .page-menu{grid-column:1;font-style:italic;color:var(--ink-2);font-size:15px;max-width:64ch}
-.page-count{grid-column:2;grid-row:1 / span 3;text-align:right;font-size:13px;color:var(--ink-3);white-space:nowrap}
+.page-count{grid-column:2;grid-row:1 / span 2;text-align:right;font-size:13px;color:var(--ink-3);white-space:nowrap}
 .page-count b{display:block;font:400 26px/1.1 var(--f-display);color:var(--ink)}
-.ox{display:block;margin-top:4px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
 @media (min-width:1300px){
   .page-han:lang(zh),.page-han:lang(ja){position:absolute;left:-58px;top:30px;margin:0;writing-mode:vertical-rl;font-size:34px;line-height:1;letter-spacing:.1em;color:var(--ink-3);opacity:.8}
 }
@@ -278,8 +276,7 @@ dialog{color:var(--ink)}
 .link:disabled{opacity:.5;cursor:default}
 .saved{margin-top:10px;font-size:13.5px;color:var(--ink-3);min-height:1.5em}
 .saved.bad{color:var(--seal)}
-.about-text{color:var(--ink-2);font-size:15.5px}
-.plants{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.plants{display:flex;flex-wrap:wrap;gap:14px;margin-top:2px}
 .plants:empty{display:none}
 .plant{appearance:none;border:0;background:none;padding:0;text-align:left;inline-size:104px;display:grid;gap:7px;align-content:start;color:inherit}
 .plant .plate-card{padding:5px;aspect-ratio:3 / 4;display:grid;place-items:center}
@@ -321,7 +318,6 @@ dialog{color:var(--ink)}
   .page-head{grid-template-columns:minmax(0,1fr)}
   .page-count{grid-column:1;grid-row:auto;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;white-space:normal}
   .page-count b{display:inline;font-size:20px}
-  .ox{display:inline;margin:0}
   .row{grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding-inline:8px}
   .row>.cup{--sz:30px;margin-top:-3px}
   .row-side{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px 14px;text-align:left;white-space:normal;padding-top:6px}
@@ -460,41 +456,25 @@ const TYPES = [
 ];
 
 const SECTIONS = [
-  {id:"green", type:"green", title:"Green Tea", han:"綠茶", ox:"Not oxidized",
-   about:"The leaf is heated soon after picking, so it does not oxidize. Chinese green teas are mostly fired in a pan, which gives them a toasty, nutty taste."},
-  {id:"japan", type:"green", title:"Green Tea from Japan", han:"緑茶", hl:"ja", ox:"Not oxidized",
-   about:"Japanese green teas are steamed, which keeps the leaf bright green and gives them a grassy, marine taste."},
-  {id:"matcha", type:"green", title:"Matcha", han:"抹茶", hl:"ja", ox:"Not oxidized",
-   about:"Matcha is shade-grown leaf ground to a fine powder. The powder is whisked into the water, so you drink the whole leaf."},
-  {id:"white", type:"white", title:"White Tea", han:"白茶", ox:"Slightly oxidized",
-   about:"White tea is buds and young leaves that are withered and dried. The leaf is not rolled or fired, so it oxidizes a little by itself."},
-  {id:"light-oolong", type:"oolong", title:"Light Oolong", han:"烏龍茶", ox:"Lightly oxidized",
-   about:"Oolong is partly oxidized, more than green tea and less than black tea. Light oolongs are the closest to green tea. They taste floral and have little or no roast."},
-  {id:"high-mountain", type:"oolong", title:"Taiwan High Mountain Light Oolong", han:"高山烏龍茶", ox:"Lightly oxidized",
-   about:"These oolongs grow in Taiwan above about 1,000 meters. The leaf grows slowly in the cool air, and the tea is thicker and sweeter."},
-  {id:"dark-oolong", type:"oolong", title:"Dark Oolong", han:"烏龍茶", ox:"More oxidized, often roasted",
-   about:"Dark oolongs are more oxidized, more roasted, or both. The tea is gold to amber and tastes of nuts and caramel."},
-  {id:"cliff", type:"oolong", title:"Wu Yi Shan Cliff Tea – “Yan Cha”", ox:"More oxidized, charcoal roasted",
-   menu:"Our cliff tea is sourced from within the Wuyishan National Park",
-   about:"These oolongs grow in the rocky gorges of the Wuyi Mountains in Fujian and are roasted over charcoal. Yan cha means rock tea."},
-  {id:"black-china", type:"black", title:"Black Tea, China & Taiwan", han:"紅茶", ox:"Fully oxidized",
-   about:"Black tea is fully oxidized. Its Chinese name is hong cha, red tea, after the color of the brewed tea."},
-  {id:"black-nepal", type:"black", title:"Nepal Black Tea", han:"काली चाय", hl:"ne", ox:"Fully oxidized",
-   about:"These teas grow on Himalayan slopes next to Darjeeling. The Mai Tea Estate is in Ilam, a district that borders Darjeeling."},
-  {id:"black-india", type:"black", title:"India Black Tea", ox:"Fully oxidized",
-   about:"Darjeeling is picked in seasons called flushes: first in spring, second in early summer, then autumn. Assam is the malty lowland tea. Nilgiri grows in the southern hills."},
-  {id:"raw-puer", type:"puer", title:"Raw Puer (Sheng Puer Cha)", han:"生普洱茶", ox:"Sun-dried, ages over years",
-   about:"Raw puer is sun-dried leaf from Yunnan, often pressed into cakes. It changes slowly as it ages. Young raw puer tastes bright and brisk."},
-  {id:"dark-puer", type:"puer", title:"Dark Puer (Shu Puer Cha)", han:"熟普洱茶", ox:"Fermented",
-   about:"Dark puer is leaf from Yunnan that is piled and fermented for weeks before it is dried. The tea is dark and tastes earthy and smooth."},
-  {id:"blends", type:"blend", title:"House Blends", ox:"",
-   about:"The teahouse blends or prepares these teas itself."},
-  {id:"herbal", type:"herbal", title:"Pure Herbals / Tisanes", ox:"",
-   foot:"* next to the tea name means it works in our 3 tea tasting",
-   about:"Herbals come from plants other than the tea plant. All of them are caffeine-free except yerba mate."}
+  {id:"green", type:"green", title:"Green Tea", han:"綠茶"},
+  {id:"japan", type:"green", title:"Green Tea from Japan", han:"緑茶", hl:"ja"},
+  {id:"matcha", type:"green", title:"Matcha", han:"抹茶", hl:"ja"},
+  {id:"white", type:"white", title:"White Tea", han:"白茶"},
+  {id:"light-oolong", type:"oolong", title:"Light Oolong", han:"烏龍茶"},
+  {id:"high-mountain", type:"oolong", title:"Taiwan High Mountain Light Oolong", han:"高山烏龍茶"},
+  {id:"dark-oolong", type:"oolong", title:"Dark Oolong", han:"烏龍茶"},
+  {id:"cliff", type:"oolong", title:"Wu Yi Shan Cliff Tea – “Yan Cha”",
+   menu:"Our cliff tea is sourced from within the Wuyishan National Park"},
+  {id:"black-china", type:"black", title:"Black Tea, China & Taiwan", han:"紅茶"},
+  {id:"black-nepal", type:"black", title:"Nepal Black Tea", han:"काली चाय", hl:"ne"},
+  {id:"black-india", type:"black", title:"India Black Tea"},
+  {id:"raw-puer", type:"puer", title:"Raw Puer (Sheng Puer Cha)", han:"生普洱茶"},
+  {id:"dark-puer", type:"puer", title:"Dark Puer (Shu Puer Cha)", han:"熟普洱茶"},
+  {id:"blends", type:"blend", title:"House Blends"},
+  {id:"herbal", type:"herbal", title:"Pure Herbals / Tisanes",
+   foot:"* next to the tea name means it works in our 3 tea tasting"}
 ];
-const EXTRA_SEC = {id:"extra", type:"extra", title:"Off the menu", ox:"",
-  about:"These teas are not on the menu we photographed in November 2026."};
+const EXTRA_SEC = {id:"extra", type:"extra", title:"Off the menu"};
 
 const MENU = [
   /* ---- Green Tea ---- */
@@ -525,7 +505,6 @@ const MENU = [
    d:"After a season of sun, tea trees are covered with shade for 7 days, to give us the best of both worlds: green succulent aromatic notes, soft oak moss body, & a touch of ocean air."},
   {s:"japan", id:"gyokuro", n:"Gyokuro Izumi", han:"玉露", hl:"ja", o:"Uji, Japan", c:"#BBD46B", p:[10,14],
    d:"Shade grown for at least 20 days in Uji, our high grade selection is infused at low temperature to bring out a intensely luminous azure cup. Sophisticated deep oceanic sweet drops of dew...maybe too many adjectives, so it seems it is named Jade Dew for good reason.",
-   note:"The menu lists one price for this entry and two more names under it.",
    v:[{id:"gyokuro-izumi", base:1},
       {id:"gyokuro-karigane", n:"Org Gyokuro Karigane", solo:1},
       {id:"gyokuro-uji", n:"Org Uji Gyokuro", solo:1}]},
@@ -555,7 +534,7 @@ const MENU = [
    d:"A naturally occurring varietal from Yunnan (Camellia Assamica) simply dried in the sun, these unique tips yield a light sweet cup with a touch of pear & pine.",
    v:[{id:"sun-dried-buds", base:1, p:[7,11]},
       {id:"sweet-yao-bao", n:"Sweet Yao Bao – Purple Varietal", solo:1, p:[12,16], c:"#EAD3A8"}]},
-  {s:"white", id:"white-peony", n:"White Peony – Bai Mu Dan", han:"白牡丹茶", o:"China", c:"#E6C873",
+  {s:"white", id:"white-peony", n:"White Peony – Bai Mu Dan", han:"白牡丹茶", c:"#E6C873",
    d:"The least processed of teas, simply harvested and dried. Harnessing the warmth & soft glow of the sun to give a golden, yet full bodied cup.",
    v:[{id:"bai-mu-dan-fuding", n:"Fuding Bai Mu Dan", solo:1, p:[8,12]},
       {id:"bai-mu-dan-shou-mei", n:"Organic White – Shou Mei Grade", solo:1, p:[6.5,10.5], c:"#DDB25C"}]},
@@ -588,7 +567,7 @@ const MENU = [
    d:"Pear Mountain is one the highest and most remote mountains of central Taiwan. An elegant selection topped with Iris and honeysuckle aromas that give way to a brilliantly crisp-mint azure cup."},
 
   /* ---- Dark Oolong ---- */
-  {s:"dark-oolong", id:"house-roasted", n:"House Roasted Oolong", o:"Roasted in the teahouse", c:"#D9A441",
+  {s:"dark-oolong", id:"house-roasted", n:"House Roasted Oolong", c:"#D9A441",
    d:"Roasted over a month at Stone Leaf Teahouse in our bamboo tea roaster. Choose the level of roasting! The more the roasting, the more sweetness, nuttiness, and deeper amber the infusion.",
    v:[{id:"house-roasted-light", n:"Light Roast", p:[8,12]},
       {id:"house-roasted-dark", n:"Dark Roast", p:[9,13], c:"#B8742A"}]},
@@ -618,23 +597,23 @@ const MENU = [
       {id:"ro-gui-gold", n:"Gold Medal", p:[16,24], x:1, c:"#9C4F1E"}]},
 
   /* ---- Black Tea, China & Taiwan ---- */
-  {s:"black-china", id:"golden-strand-entry", n:"Golden Strand", o:"China", c:"#C96A28",
+  {s:"black-china", id:"golden-strand-entry", n:"Golden Strand", c:"#C96A28",
    d:"Just the buds! Delicately harvested golden curly tips that yield a light infusion, but still full bodied. Sweet notes of grape, olive oil, and fried plantain.",
    v:[{id:"golden-strand", base:1, p:[8,12]},
       {id:"golden-strand-early-spring", n:"Early Spring Golden Strand", solo:1, p:[9,13], c:"#CC7230"}]},
   {s:"black-china", id:"yi-mei-ren", n:"Yi Mei Ren", han:"彝美人茶", o:"Yunnan, China", c:"#A8431C", p:[7,11],
    d:"“Beauty of Yi”, from the Yi Tribe in Yunnan. Delicately curled leaf tickles the nose with sweet woody aromas and strong notes of cacao."},
-  {s:"black-china", id:"wu-liang", n:"Wu Liang Hong Cha", han:"無量山紅茶", o:"Yunnan, China", c:"#B3441C", p:[7,11],
+  {s:"black-china", id:"wu-liang", n:"Wu Liang Hong Cha", han:"無量山紅茶", c:"#B3441C", p:[7,11],
    d:"A large leaf varietal from the remote mountains of Xishaungbanna. A medium bodied, noticeably smooth and vibrant red-amber cup with a touch of apricot sweetness."},
   {s:"black-china", id:"yunnan-gold", n:"Yunnan Gold", han:"雲南鳳慶茶", o:"Yunnan, China", c:"#9E3A18", p:[6.5,10.5],
    d:"A robust and rich malt aroma and dark chocolate body make this tea great for a kick in the pants."},
-  {s:"black-china", id:"wild-purple", n:"Dehong Wild Purple", han:"雲南喬木紅茶", o:"Yunnan, China", c:"#A63A22",
+  {s:"black-china", id:"wild-purple", n:"Dehong Wild Purple", han:"雲南喬木紅茶", c:"#A63A22",
    d:"Harvested from wild trees, this purple varietal has notes of citrus & dried figs; a crisp & sweet sugarcane finish that re-infuses many times over.",
    v:[{id:"dehong-wild-purple", base:1, p:[9,13]},
       {id:"ai-lao-shan-wild-purple", n:"Ai Lao Shan Wild Purple", solo:1, p:[8,12], c:"#A9401F"}]},
   {s:"black-china", id:"zheng-shan-xiao-zhong", n:"Zheng Shan Xiao Zhong", han:"正山小種茶", o:"Wu Yi Shan, Fujian, China", c:"#A24A1C", p:[10,14],
    d:"“Truly from the Mountain”. A unique black tea from the cliffs of the famous Wu Yi Shan protected area of Fujian Province. Sweet & dark with mineral notes of salted caramel. Also, coincidentally, good with caramel chocolates."},
-  {s:"black-china", id:"lapsang-souchong", n:"Lapsang Souchong Organic", o:"China", c:"#8E3B17", p:[6,10],
+  {s:"black-china", id:"lapsang-souchong", n:"Lapsang Souchong Organic", c:"#8E3B17", p:[6,10],
    d:"The famously strong black tea smoked over pine wood to give a dark smokey cup, reminiscent of a night by the woodstove, especially if you drink it by the woodstove."},
   {s:"black-china", id:"small-batch", n:"Specialty Small Batch Hong Cha", o:"China & Taiwan", c:"#B04A1E", p:[9,13],
    d:"Each season we special order some unique small batch black teas (hong cha) that our tea growers make along their more famous styles. Available in limited quantities, & only produced once a year, these are truly unique black teas you cannot find anywhere else!",
@@ -671,15 +650,15 @@ const MENU = [
    d:"A classic blend of oil of bergamot and Indian black tea give a vibrantly bright and strong citrus touch."},
 
   /* ---- Raw Puer ---- */
-  {s:"raw-puer", id:"select-raw-entry", n:"Stone Leaf Select Raw Puer", han:"石葉生普洱茶", o:"Yunnan, China", c:"#DDB44C",
+  {s:"raw-puer", id:"select-raw-entry", n:"Stone Leaf Select Raw Puer", han:"石葉生普洱茶", c:"#DDB44C",
    d:"Selected & pressed specifically for Stone Leaf, we’re proud to present our house selection. We go for a balanced raw puer, easy drinking fresh, but with great aging potential. A crisp golden hued cup gives notes of mint, tobacco, & honeydew.",
    v:[{id:"select-raw", base:1, p:[8,12]},
       {id:"select-raw-long-zhu", n:"Long Zhu “Dragon Pearls”", p:[9,13], c:"#DAB04A"}]},
-  {s:"raw-puer", id:"bamboo-puer", n:"Bamboo Puer", han:"竹普洱茶", o:"Yunnan, China", c:"#CF9238", p:[7,11], u:1,
+  {s:"raw-puer", id:"bamboo-puer", n:"Bamboo Puer", han:"竹普洱茶", c:"#CF9238", p:[7,11], u:1,
    d:"Raw tea leaf stuffed into fresh bamboo stalk & roasted over a wood fire. The result yields an amber cup with notes of pine, bamboo, & a touch of sweetness."},
   {s:"raw-puer", id:"mao-cha", n:"Mao Cha Select", han:"毛茶", o:"Yunnan, China", c:"#DFC05A", p:[9,13], u:1,
    d:"Our seasonal selection of loose leaf raw puer. See the impressive Da Ye “large leaf” tea of Yunnan before pressing! A great youthful puer full of vibrant energy & a touch of nuttiness."},
-  {s:"raw-puer", id:"raw-bing", n:"Raw Bing Cha Select", han:"生普洱餅茶", o:"Yunnan, China", c:"#DBB550",
+  {s:"raw-puer", id:"raw-bing", n:"Raw Bing Cha Select", han:"生普洱餅茶", c:"#DBB550",
    d:"Renown for many many steepings, we’ll select (with your input if you like) from our Raw puer menu. Choose from cultivated tea bushes to Ancient, &/or wild trees that are over 100 years old!",
    v:[{id:"bing-xiao-shu", n:"Xiao Shu - Little Tree", p:[8,12]},
       {id:"bing-qiao-mu", n:"Qiao Mu - Natural Forest", p:[9,13], c:"#D9AF4A"},
@@ -689,11 +668,11 @@ const MENU = [
   /* ---- Dark Puer ---- */
   {s:"dark-puer", id:"select-dark", n:"Stone Leaf Select Dark Puer", han:"石葉熟普洱茶", o:"Yunnan, China", c:"#6E2416", p:[7,11],
    d:"High quality leaf & years of aging in Yunnan (& Vermont) impress a unique clarity amidst the darkness. A notable red wine hue, rosewood aroma, & sweet finish characterize this high grade puer."},
-  {s:"dark-puer", id:"menghai", n:"Menghai Loose Leaf", han:"勐海茶", o:"Yunnan, China", c:"#4A1B10", p:[6.5,10.5],
+  {s:"dark-puer", id:"menghai", n:"Menghai Loose Leaf", han:"勐海茶", c:"#4A1B10", p:[6.5,10.5],
    d:"Strong & dark...the kind that gets folks to quit coffee. Well rounded & deep in earthy sweetness, with notes of cacao & clove."},
-  {s:"dark-puer", id:"mini-tuo-cha", n:"Mini Tuo Cha", han:"沱茶", o:"Yunnan, China", c:"#52200F", p:[6.5,10.5],
+  {s:"dark-puer", id:"mini-tuo-cha", n:"Mini Tuo Cha", han:"沱茶", c:"#52200F", p:[6.5,10.5],
    d:"A single serving dark puer pressed into a small “Tea Nest”. Core opens to reveal elements of shitake mushroom, black peppercorn, & a crisp mineral finish."},
-  {s:"dark-puer", id:"lao-cha-tou", n:"Lao Cha Tou", han:"茶頭", o:"Yunnan, China", c:"#5C2412", p:[7,10], u:1,
+  {s:"dark-puer", id:"lao-cha-tou", n:"Lao Cha Tou", han:"茶頭", c:"#5C2412", p:[7,10], u:1,
    d:"“Old Tea Nuggets” are compressed tea on the bottom of the fermentation pile...essentially the dregs of puer production! Richly textured body & warm sweetness of dark maple syrup."},
 
   /* ---- House Blends ---- */
@@ -724,7 +703,7 @@ const MENU = [
   /* ---- Pure Herbals / Tisanes ---- */
   {s:"herbal", id:"wild-cherry-leaf", n:"Japanese Wild Cherry Leaf", han:"さくらんぼ", hl:"ja", o:"Japan", c:"#DDBB74", p:[8,12], t:1,
    d:"A unique varietal crafted into a fine tea! Light, sweet, and naturally tastes of cherry. Nothing added."},
-  {s:"herbal", id:"amacha", n:"Amacha", o:"Japan", c:"#D8B45A", p:[9,13], t:1, plants:["hydrangea"],
+  {s:"herbal", id:"amacha", n:"Amacha", c:"#D8B45A", p:[9,13], t:1, plants:["hydrangea"],
    d:"“Sweet Tea”. Used in ceremonies in Japan to celebrate the Buddha’s birthday. Light & airy, it exudes an incredible natural sweetness."},
   {s:"herbal", id:"mulberry-leaf", n:"Japanese Mulberry Leaf", o:"Japan", c:"#A9C64A", p:[8,12], t:1, plants:["mulberry"],
    d:"Made in the same method as Sencha Green Tea, this herb is bright green with deep notes of green...did we mention it’s green?"},
@@ -1046,9 +1025,8 @@ function renderList() {
     html += '<section class="page" id="s-' + sec.id + '"><header class="page-head"><h2 class="page-title">' + esc(sec.title) +
       nativeHTML(sec.han, sec.hl, "page-han") + "</h2>" +
       (sec.menu ? '<p class="page-menu">' + esc(sec.menu) + "</p>" : "") +
-      '<p class="page-about">' + esc(sec.about) + "</p>" +
       '<p class="page-count"><b>' + (state.loaded ? tried + " of " + total : total) + "</b><span>" + (state.loaded ? "tried" : "teas") + "</span>" +
-      (sec.ox ? '<span class="ox">' + esc(sec.ox) + "</span>" : "") + "</p></header>" +
+      "</p></header>" +
       '<div class="rows">' + body + "</div>" + (sec.foot ? '<p class="footnote">' + esc(sec.foot) + "</p>" : "") + "</section>";
   }
   if (!html) {
@@ -1111,8 +1089,7 @@ function buildSheet(it) {
     '<button type="button" class="btn small" id="j-unlock" data-unlock hidden>Unlock this device</button></section>';
 
   const plants = it.plants.map(plantHTML).join("");
-  html += '<section class="block"><h3>About this style</h3><p class="about-text">' + esc(sec.about) + "</p>" +
-    (plants ? '<div class="plants">' + plants + "</div>" : "") + "</section>";
+  if (plants) html += '<section class="block"><h3>' + (it.plants.length > 1 ? "The plants" : "The plant") + '</h3><div class="plants">' + plants + "</div></section>";
   if (it.extra) html += '<section class="block" id="x-remove-block"><button type="button" class="link" id="x-remove">Remove this tea</button></section>';
 
   $("#sheet-body").innerHTML = html;
